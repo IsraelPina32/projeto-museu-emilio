@@ -1,0 +1,39 @@
+.back-button {
+  width: 274px;
+  height: 100px;
+  transition: transform 120ms ease-out;
+}
+
+.back-button:active {
+  transform: scale(0.94);
+}
+
+.back-button__plank {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 263px;
+  height: auto;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+
+/* Centered on the plank's body, left of the arrow tip. */
+.back-button__label {
+  position: absolute;
+  left: 21px;
+  right: 33px;
+  top: 0;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(180deg, var(--color-orange-light) 0%, var(--color-orange) 44.857%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 var(--color-wine));
+}

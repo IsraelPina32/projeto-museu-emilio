@@ -1,0 +1,52 @@
+/*
+ * The dot is 36×37 in Figma, but the button around it is 56px so small
+ * fingers can hit it. Its size follows the stage scale.
+ */
+.curiosity-point {
+  display: grid;
+  place-items: center;
+  width: calc(56px * var(--stage-scale, 1));
+  height: calc(56px * var(--stage-scale, 1));
+  border-radius: 50%;
+  transition: transform 120ms ease-out;
+}
+
+.curiosity-point img {
+  width: 64%;
+  height: 66%;
+  border-radius: 50%;
+  /* Figma flips the art vertically. */
+  transform: scaleY(-1);
+  box-shadow: 0 0 8.3px #000;
+  pointer-events: none;
+}
+
+.curiosity-point:not(.curiosity-point--seen) {
+  animation: curiosity-point-pulse 1.4s ease-in-out infinite;
+}
+
+.curiosity-point--open {
+  transform: scale(1.2);
+}
+
+.curiosity-point:active {
+  transform: scale(0.9);
+}
+
+@keyframes curiosity-point-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  50% {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curiosity-point:not(.curiosity-point--seen) {
+    animation: none;
+  }
+}

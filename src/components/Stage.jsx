@@ -1,13 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useStageScale } from './useStageScale.js'
 import './Stage.css'
-
-// Design reference size (Figma frames are 1280×832).
-export const STAGE_WIDTH = 1280
-export const STAGE_HEIGHT = 832
-
-function getScale() {
-  return Math.min(window.innerWidth / STAGE_WIDTH, window.innerHeight / STAGE_HEIGHT)
-}
 
 /**
  * Full-viewport screen. `background` fills the whole viewport; `children`
@@ -16,13 +8,7 @@ function getScale() {
  * it can use its own `.stage` element, which gets the same scale.
  */
 export default function Stage({ background, overlay, className = '', children }) {
-  const [scale, setScale] = useState(getScale)
-
-  useEffect(() => {
-    const onResize = () => setScale(getScale())
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
+  const scale = useStageScale()
 
   return (
     <div className={`screen ${className}`} style={{ '--stage-scale': scale }}>

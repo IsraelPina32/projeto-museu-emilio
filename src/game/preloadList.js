@@ -16,6 +16,10 @@ import padlock from '../assets/images/padlock.png'
 import panelFrame from '../assets/images/panel-frame.png'
 import panelTitleSign from '../assets/images/panel-title-sign.png'
 import trophy from '../assets/images/trophy.svg'
+import timerDisplay from '../assets/images/timer-display.png'
+import timerHand from '../assets/images/timer-hand.png'
+import timerShadow from '../assets/images/timer-shadow.png'
+import timerShine from '../assets/images/timer-shine.png'
 
 // Everything the loading screen fetches before the game starts.
 export const PRELOAD_IMAGES = [
@@ -35,8 +39,13 @@ export const PRELOAD_IMAGES = [
   panelFrame,
   panelTitleSign,
   trophy,
+  timerDisplay,
+  timerHand,
+  timerShadow,
+  timerShine,
   ...LANGUAGES.map((language) => language.flag),
   ...CREATURES.map((creature) => creature.silhouette),
+  ...CREATURES.map((creature) => creature.revealed).filter(Boolean),
 ]
 
 export const PRELOAD_MODELS = CREATURES.map((creature) => creature.modelUrl).filter(Boolean)

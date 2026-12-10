@@ -1,4 +1,5 @@
 import { SCREENS } from './game/gameState.js'
+import IdleTimerProvider from './game/IdleTimerProvider.jsx'
 import { useGame } from './game/useGame.js'
 import CreatureScreen from './screens/CreatureScreen.jsx'
 import LoadingScreen from './screens/LoadingScreen.jsx'
@@ -12,8 +13,16 @@ const SCREEN_COMPONENTS = {
   [SCREENS.CREATURE]: CreatureScreen,
 }
 
+// Screens where nobody touching the screen resets the game.
+const IDLE_RESET_SCREENS = [SCREENS.PANEL, SCREENS.CREATURE]
+
 export default function App() {
   const { state } = useGame()
   const Screen = SCREEN_COMPONENTS[state.screen]
-  return <Screen />
+
+  return (
+    <IdleTimerProvider active={IDLE_RESET_SCREENS.includes(state.screen)}>
+      <Screen />
+    </IdleTimerProvider>
+  )
 }

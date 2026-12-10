@@ -1,44 +1,137 @@
-import { Suspense } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
+import BackButton from '../components/BackButton.jsx'
 import CreatureModel from '../components/CreatureModel.jsx'
-import WoodButton from '../components/WoodButton.jsx'
-import { getCreature } from '../game/creatures.js'
+import CuriosityCard from '../components/CuriosityCard.jsx'
+import CuriosityPoint from '../components/CuriosityPoint.jsx'
+import Stage from '../components/Stage.jsx'
+import { getCreature, getCuriosityPoints } from '../game/creatures.js'
 import { SCREENS } from '../game/gameState.js'
 import { useGame, useTexts } from '../game/useGame.js'
-import jungleBackground from '../assets/images/jungle-background.jpg'
+import jungleBackgroundNoLeaves from '../assets/images/jungle-background-no-leaves.png'
 import './CreatureScreen.css'
 
-// Temporary: shows the creature's 3D model until the real creature screen
-// (curiosity points, Figma back button) is built.
+// Radians of turn per pixel dragged.
+const ROTATION_SPEED = 0.01
+// A press that moves less than this (px) is a tap, not a drag.
+const TAP_SLOP = 8
+
+// Figma: "Tela Animal selecionado - animal selected".
 export default function CreatureScreen() {
   const { state, goTo } = useGame()
   const texts = useTexts()
   const creature = getCreature(state.currentCreatureId)
+  const points = creature ? getCuriosityPoints(creature) : []
+  const [openPointId, setOpenPointId] = useState(null)
+  const [seenPointIds, setSeenPointIds] = useState([])
+  const rotation = useRef(0)
+  const drag = useRef({ pointers: new Set(), lastX: 0, moved: 0 })
+
+  const curiosityOf = (pointId) => {
+    const custom = texts.creatures[creature.id].curiosities?.[pointId]
+    const title = custom?.title ?? texts.curiosity.titles[pointId]
+    const text = custom?.text ?? texts.curiosity.placeholderText(texts.curiosity.about[pointId])
+    return { title, text }
+  }
+
+  const openPoint = (pointId) => {
+    setOpenPointId(pointId)
+    setSeenPointIds((seen) => (seen.includes(pointId) ? seen : [...seen, pointId]))
+  }
+
+  const openNextPoint = () => {
+    const index = points.findIndex((point) => point.id === openPointId)
+    openPoint(points[(index + 1) % points.length].id)
+  }
+
+  // Drag anywhere to spin the model; a tap on empty space closes the card.
+  const handlePointerDown = (event) => {
+    drag.current.pointers.add(event.pointerId)
+    drag.current.lastX = event.clientX
+    drag.current.moved = 0
+  }
+
+  const handlePointerMove = (event) => {
+    const current = drag.current
+    // Two fingers = pinch zoom (OrbitControls), not a spin.
+    if (!current.pointers.has(event.pointerId) || current.pointers.size !== 1) return
+    const deltaX = event.clientX - current.lastX
+    rotation.current += deltaX * ROTATION_SPEED
+    current.moved += Math.abs(deltaX)
+    current.lastX = event.clientX
+  }
+
+  const handlePointerUp = (event) => {
+    const current = drag.current
+    const wasTap = current.pointers.size === 1 && current.moved < TAP_SLOP
+    current.pointers.delete(event.pointerId)
+    if (wasTap && !event.target.closest('.curiosity-point')) setOpenPointId(null)
+  }
+
+  const openCuriosity = openPointId && curiosityOf(openPointId)
 
   return (
-    <div className="creature-screen">
-      <img className="screen__background" src={jungleBackground} alt="" />
-      <h1 className="creature-screen__name">{creature && texts.creatures[creature.id].name}</h1>
+    <Stage
+      className="creature-screen"
+      background={
+        <>
+          <img className="screen__background" src={jungleBackgroundNoLeaves} alt="" />
+          <div className="creature-screen__shade" />
+          {creature?.modelUrl && (
+            <div
+              className="creature-screen__scene"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onPointerLeave={handlePointerUp}
+            >
+              <Canvas camera={{ position: [0, 0.3, 2.6], fov: 50 }}>
+                <ambientLight intensity={1.5} />
+                <directionalLight position={[8, 2, 7]} />
+                <Suspense fallback={null}>
+                  <CreatureModel
+                    url={creature.modelUrl}
+                    rotationRef={rotation}
+                    points={points}
+                    renderPoint={(point) => (
+                      <CuriosityPoint
+                        label={texts.curiosity.pointLabel(curiosityOf(point.id).title)}
+                        seen={seenPointIds.includes(point.id)}
+                        open={point.id === openPointId}
+                        onPress={() => openPoint(point.id)}
+                      />
+                    )}
+                  />
+                </Suspense>
+                <OrbitControls enableRotate={false} enablePan={false} minDistance={2} maxDistance={6} />
+              </Canvas>
+            </div>
+          )}
+        </>
+      }
+    >
+      <h1 className="visually-hidden">{creature && texts.creatures[creature.id].name}</h1>
 
-      {creature?.modelUrl ? (
-        <Canvas className="creature-screen__canvas">
-          <ambientLight intensity={1.5} />
-          <directionalLight position={[8, 2, 7]} />
-          <Suspense fallback={null}>
-            <CreatureModel url={creature.modelUrl} />
-          </Suspense>
-          <OrbitControls enableRotate={false} enablePan={false} />
-        </Canvas>
-      ) : (
-        <p className="creature-screen__coming-soon">{texts.creature.modelComingSoon}</p>
-      )}
+      {!creature?.modelUrl && <p className="creature-screen__coming-soon">{texts.creature.modelComingSoon}</p>}
 
-      <WoodButton
+      <BackButton
         className="creature-screen__back"
         label={texts.creature.backButton}
         onPress={() => goTo(SCREENS.PANEL)}
       />
-    </div>
+
+      {openCuriosity && (
+        <CuriosityCard
+          key={openPointId}
+          className="creature-screen__card"
+          title={openCuriosity.title}
+          text={openCuriosity.text}
+          nextLabel={texts.curiosity.nextButton}
+          onNext={openNextPoint}
+        />
+      )}
+    </Stage>
   )
 }

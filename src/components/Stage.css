@@ -22,8 +22,11 @@
   width: 1280px;
   height: 832px;
   transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+  /* Empty stage areas let touches through to the background (e.g. a 3D scene). */
+  pointer-events: none;
 }
 
 .stage > * {
   position: absolute;
+  pointer-events: auto;
 }

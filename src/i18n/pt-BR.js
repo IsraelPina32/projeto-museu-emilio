@@ -37,6 +37,12 @@ const ptBR = {
     yesButton: 'SIM',
     timerLabel: 'Tempo sem tocar na tela',
   },
+  congratulations: {
+    title: 'PARABÉNS!',
+    message: ['Você completou o BEASTS', 'e é digno(a) do seu troféu!'],
+    collectButton: 'COLETAR',
+    trophyLabel: 'Troféu de campeão',
+  },
   creature: {
     backButton: 'VOLTAR',
     modelComingSoon: 'Modelo 3D em breve!',

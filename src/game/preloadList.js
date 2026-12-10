@@ -20,6 +20,14 @@ import timerDisplay from '../assets/images/timer-display.png'
 import timerHand from '../assets/images/timer-hand.png'
 import timerShadow from '../assets/images/timer-shadow.png'
 import timerShine from '../assets/images/timer-shine.png'
+import backButton from '../assets/images/back-button.png'
+import curiosityCard from '../assets/images/curiosity-card.png'
+import curiosityNext from '../assets/images/curiosity-next.png'
+import curiosityPoint from '../assets/images/curiosity-point.png'
+import curiosityPointSeen from '../assets/images/curiosity-point-seen.png'
+import congratulationsBoard from '../assets/images/congratulations-board.png'
+import goldButton from '../assets/images/gold-button.png'
+import trophyLarge from '../assets/images/trophy-large.png'
 
 // Everything the loading screen fetches before the game starts.
 export const PRELOAD_IMAGES = [
@@ -43,6 +51,14 @@ export const PRELOAD_IMAGES = [
   timerHand,
   timerShadow,
   timerShine,
+  backButton,
+  curiosityCard,
+  curiosityNext,
+  curiosityPoint,
+  curiosityPointSeen,
+  congratulationsBoard,
+  goldButton,
+  trophyLarge,
   ...LANGUAGES.map((language) => language.flag),
   ...CREATURES.map((creature) => creature.silhouette),
   ...CREATURES.map((creature) => creature.revealed).filter(Boolean),

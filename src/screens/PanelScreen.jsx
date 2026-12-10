@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import CreatureCard from '../components/CreatureCard.jsx'
 import IdleTimer from '../components/IdleTimer.jsx'
 import ImageButton from '../components/ImageButton.jsx'
@@ -7,6 +7,7 @@ import Trophy from '../components/Trophy.jsx'
 import { CREATURES, getCreatureStatus } from '../game/creatures.js'
 import { allCreaturesSeen } from '../game/gameState.js'
 import { useGame, useTexts } from '../game/useGame.js'
+import CongratulationsModal from './CongratulationsModal.jsx'
 import LanguageModal from './LanguageModal.jsx'
 import gearButton from '../assets/images/gear-button.png'
 import jungleBackgroundNoLeaves from '../assets/images/jungle-background-no-leaves.png'
@@ -21,6 +22,8 @@ const CARD_WIDTH = 130
 const CARD_HEIGHT = 135
 const CARD_COLUMNS = [172, 370, 552]
 const CARD_ROWS = [145, 339]
+// Pause after the last reveal, so the child sees the trophy light up first.
+const CONGRATULATIONS_DELAY_MS = 1200
 
 function getCardPosition(index) {
   const column = index % CARD_COLUMNS.length
@@ -30,10 +33,23 @@ function getCardPosition(index) {
 
 // Figma: "Tela secundária - display creatures" (normal and highlight modes).
 export default function PanelScreen() {
-  const { state, openCreature, clearJustRevealed } = useGame()
+  const { state, openCreature, clearJustRevealed, reset } = useGame()
   const texts = useTexts()
   const [languageModalOpen, setLanguageModalOpen] = useState(false)
+  const [congratulationsOpen, setCongratulationsOpen] = useState(false)
   const won = allCreaturesSeen(state)
+  // Celebrate once the last creature's reveal animation is over.
+  const celebrate = won && !state.justRevealedId
+
+  useEffect(() => {
+    if (!celebrate) return
+    const timer = setTimeout(() => setCongratulationsOpen(true), CONGRATULATIONS_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [celebrate])
+
+  let overlay = null
+  if (congratulationsOpen) overlay = <CongratulationsModal onCollect={reset} />
+  else if (languageModalOpen) overlay = <LanguageModal onClose={() => setLanguageModalOpen(false)} />
 
   // Highlight mode: darken everything except the next creature to discover.
   const nextCard = won ? null : getCardPosition(state.seenCount)
@@ -47,7 +63,7 @@ export default function PanelScreen() {
           <div className="panel-screen__shade" />
         </>
       }
-      overlay={languageModalOpen && <LanguageModal onClose={() => setLanguageModalOpen(false)} />}
+      overlay={overlay}
     >
       <div className="panel-screen__panel">
         <img className="panel-screen__frame" src={panelFrame} alt="" />

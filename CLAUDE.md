@@ -33,7 +33,7 @@ Ainda é um protótipo de uma tela só:
 
 - `src/App.jsx`: título, um `<Canvas>` e o componente `Model`, que carrega um `.glb`, centraliza, normaliza a escala (maior eixo = 2) e gira no arraste horizontal.
 - `src/App.css` e `src/index.css`: ainda têm estilos que vieram prontos com o Vite (`.logo`, `.card`, `.read-the-docs`), não usados pelo jogo. Podem ser substituídos.
-- `public/models/`: só existe **`megatherium.glb`** (24 MB). `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` se perderam: não estão no disco e os blobs também faltam no `.git` (o `git fsck` acusa "missing blob"). Não tente recuperá-los; novos modelos virão depois.
+- `public/models/`: só existe **`megatherium.glb`** (24 MB). `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` se perderam e foram removidos também do histórico do git. Não tente recuperá-los; novos modelos virão depois.
 
 ## Design (Figma)
 
@@ -77,5 +77,19 @@ Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **
 
 ## Git
 
-- Remoto `origin`: `git@github.com:IsraelPina32/projeto-museu-emilio.git`. Hoje ele responde "Repository not found" (o repositório pode não existir mais, ou falta a chave SSH no WSL), então não conte com `git push`/`pull` até isso ser resolvido.
-- Os três `.glb` removidos aparecem como apagados no `git status`. Remover esses arquivos do controle de versão é uma decisão do dono do projeto: não faça commit disso sem pedir.
+**Regra: o Claude NÃO faz commits nem push neste projeto.** Quem faz é o dono do projeto. Ao terminar uma mudança, o Claude:
+1. mostra o que mudou (`git status` / `git diff --stat`);
+2. sugere os comandos prontos, com os arquivos certos e a mensagem no padrão abaixo, um commit por assunto:
+   ```bash
+   git add src/components/CreatureGrid.jsx src/App.jsx
+   git commit -m "feat(grid): add locked creature silhouettes"
+   ```
+
+Padrão de mensagem: [Conventional Commits](https://www.conventionalcommits.org/), em inglês, no imperativo e com até ~72 caracteres:
+- `feat(escopo): ...` para funcionalidade nova; `fix(escopo): ...` para correção de bug
+- `style`: só visual/CSS; `refactor`: reorganização sem mudar comportamento
+- `docs`: README e CLAUDE.md; `chore`: dependências e configuração; `perf`: desempenho (ex.: comprimir modelos)
+- Escopos sugeridos: `start`, `loading`, `grid`, `creature`, `curiosity`, `idle-timer`, `trophy`, `i18n`, `models`, `claude`
+- Sem espaço antes dos dois-pontos (`feat:` e não `feat :`) e sem nome de arquivo no lugar do escopo (`feat(grid):` e não `feat: (App.jsx)`).
+
+Remoto: `origin` → `git@github.com:IsraelPina32/projeto-museu-emilio.git` (branch `main`). Em 10/12/2026 o histórico foi reescrito para remover três `.glb` corrompidos (doedicurus, smilodon, terror_bird). Clones feitos antes dessa data são incompatíveis.

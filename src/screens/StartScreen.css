@@ -1,0 +1,52 @@
+.start-screen {
+  background-color: var(--color-jungle-dark);
+}
+
+/* Dark corner gradient with the institutional logos (Figma: 738.6×541 at 0,291). */
+.start-screen__corner {
+  left: 0;
+  top: 291px;
+  width: 738.6px;
+  height: 541px;
+  pointer-events: none;
+}
+
+.start-screen__corner img {
+  position: absolute;
+  height: auto;
+}
+
+.start-screen__shadow {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+.start-screen__logo-museum {
+  left: 5.43%;
+  top: 442.47px;
+  width: 10.11%;
+}
+
+.start-screen__logo-government {
+  left: 18.43%;
+  top: 443.18px;
+  width: 14.82%;
+}
+
+.start-screen__brand {
+  left: 242px;
+  top: 230px;
+}
+
+.start-screen__start {
+  left: 424px;
+  top: 528px;
+}
+
+.start-screen__settings {
+  left: 1154px;
+  top: 40px;
+  width: 80px;
+  height: 80px;
+}

@@ -1,0 +1,29 @@
+.brand-logo {
+  width: 798px;
+  height: 278px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.brand-logo__title,
+.brand-logo__subtitle {
+  position: absolute;
+  margin: 0;
+}
+
+.brand-logo__title {
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.brand-logo__subtitle {
+  top: 210px;
+  left: 16.29%;
+  right: 16.79%;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: auto;
+}

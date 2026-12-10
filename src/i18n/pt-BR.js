@@ -31,9 +31,34 @@ const ptBR = {
     lockedCreature: 'Criatura bloqueada',
     newCreature: 'Nova criatura! Toque para revelar',
   },
+  idle: {
+    title: 'Ei, tem alguém aí?',
+    countdown: (seconds) => `O jogo vai recomeçar em ${seconds}...`,
+    yesButton: 'SIM',
+    timerLabel: 'Tempo sem tocar na tela',
+  },
   creature: {
     backButton: 'VOLTAR',
     modelComingSoon: 'Modelo 3D em breve!',
+  },
+  curiosity: {
+    pointLabel: (title) => `Curiosidade: ${title}`,
+    nextButton: 'Próxima curiosidade',
+    // Default titles of the three points. A creature can override title and
+    // text under creatures.<id>.curiosities.<point>.
+    titles: {
+      head: 'Cabeça',
+      body: 'Corpo',
+      tail: 'Cauda',
+    },
+    // TEXTO DE EXEMPLO: placeholder until the museum sends reviewed facts.
+    about: {
+      head: 'a cabeça',
+      body: 'o corpo',
+      tail: 'a cauda',
+    },
+    placeholderText: (about) =>
+      `Texto de exemplo: aqui vai uma curiosidade sobre ${about} deste animal, revisada pelo museu.`,
   },
   creatures: {
     smilodon: { name: 'Tigre-dente-de-sabre' },

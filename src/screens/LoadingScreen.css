@@ -1,0 +1,59 @@
+.loading-screen {
+  background-color: var(--color-fossil);
+}
+
+/* Figma places the fossil art larger than the frame, cropped. */
+.loading-screen__background {
+  left: -252px;
+  top: -258px;
+  width: 2388px;
+  height: 1713px;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.loading-screen__logos {
+  left: 46px;
+  top: 40px;
+  width: 225px;
+  height: 58px;
+  filter: drop-shadow(0 4px 26px #000);
+}
+
+.loading-screen__logos img {
+  position: absolute;
+  top: 0;
+  height: auto;
+}
+
+.loading-screen__logo-museum {
+  left: 0;
+  width: 33.18%;
+}
+
+.loading-screen__logo-government {
+  left: 42.22%;
+  width: 57.78%;
+}
+
+.loading-screen__brand {
+  left: 242px;
+  top: 215px;
+}
+
+.loading-screen__bar {
+  left: 250px;
+  top: 540px;
+}
+
+.loading-screen__percent {
+  left: 250px;
+  top: 664px;
+  width: 790px;
+  margin: 0;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 47px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

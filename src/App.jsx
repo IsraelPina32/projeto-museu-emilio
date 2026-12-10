@@ -62,7 +62,7 @@ function App() {
         <directionalLight position={[8, 2, 7]} />
 
         <Suspense fallback={null}>
-          <Model url='/models/smilodon.glb' />
+          <Model url='/models/megatherium.glb' />
         </Suspense>
         <OrbitControls enableRotate={false} />
       </Canvas>

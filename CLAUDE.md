@@ -29,11 +29,44 @@ Antes de dar uma tarefa por concluída, rode `npm run lint` e `npm run build`. A
 
 ## Estado atual do código
 
-Ainda é um protótipo de uma tela só:
+Fluxo pronto: **carregamento → tela inicial (+ modal de idioma) → painel de criaturas → tela do animal**, com timer de inatividade. Falta o modal de parabéns (ver "Pendências").
 
-- `src/App.jsx`: título, um `<Canvas>` e o componente `Model`, que carrega um `.glb`, centraliza, normaliza a escala (maior eixo = 2) e gira no arraste horizontal.
-- `src/App.css` e `src/index.css`: ainda têm estilos que vieram prontos com o Vite (`.logo`, `.card`, `.read-the-docs`), não usados pelo jogo. Podem ser substituídos.
+### Estrutura
+
+- `src/main.jsx`: carrega a fonte Belanosima (`@fontsource/belanosima`, offline) e envolve o app em `GameProvider`.
+- `src/App.jsx`: escolhe a tela pelo `state.screen` e envolve tudo em `IdleTimerProvider` (ativo no painel e na tela do animal).
+- `src/game/`: estado e regras.
+  - `gameState.js`: `SCREENS`, `initialState` e `gameReducer` (ações `goTo`, `setLanguage`, `openCreature`, `clearJustRevealed`, `reset`). É o **único lugar do estado do jogo**; `reset` zera tudo e volta para a tela inicial.
+  - `GameProvider.jsx`, `GameContext.js`, `useGame.js` (`useGame()` e `useTexts()`, que dá os textos do idioma atual).
+  - `creatures.js`: as 6 criaturas na ordem do painel (= ordem de desbloqueio), com silhueta, arte revelada (`revealed-*.png`, carregadas por `import.meta.glob`), `modelUrl` e `curiosityPoints`. `getCreatureStatus(index, seenCount)` dá `seen`/`available`/`locked`.
+  - `preloadList.js` + `useAssetPreloader.js`: tudo o que a tela de carregamento baixa (imagens via `ImageLoader`, modelos via `useGLTF.preload`; progresso por `useProgress`).
+  - `config.js`: tempos do timer de inatividade (`IDLE_TIMEOUT_MS` = 30 s, `IDLE_COUNTDOWN_SECONDS` = 5).
+  - `IdleTimerProvider.jsx` + `IdleTimerContext.js`: espera sem toque (`pointerdown`/`wheel`/`keydown`), mostra o modal e chama `reset` se ninguém responder.
+- `src/i18n/`: `pt-BR.js` (todos os textos da tela, inclusive funções como `countdown(s)`) e `languages.js` (lista de idiomas com bandeira).
+- `src/components/`: peças reutilizáveis.
+  - `Stage.jsx` + `useStageScale.js`: cada tela é desenhada em **pixels do Figma (1280×832)** e escalada para caber. `background` cobre a tela toda; `overlay` é para modais. A escala fica na variável CSS `--stage-scale`. O `.stage` não recebe toques (só os filhos), para não bloquear a cena 3D.
+  - `WoodButton` (INICIAR, SIM), `BackButton` (VOLTAR), `ImageButton` (engrenagem, X), `Modal` (fundo desfocado), `BrandLogo`, `LoadingBar`, `CreatureCard`, `Trophy`, `IdleTimer`, `CreatureModel`, `CuriosityPoint`, `CuriosityCard`.
+- `src/screens/`: `LoadingScreen`, `StartScreen`, `LanguageModal`, `PanelScreen`, `CreatureScreen`, `IdleModal`. Cada tela tem seu `.css` com posições copiadas do Figma.
+- `src/assets/images/`: imagens exportadas do Figma, com nomes em inglês.
 - `public/models/`: só existe **`megatherium.glb`** (24 MB). `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` se perderam e foram removidos também do histórico do git. Não tente recuperá-los; novos modelos virão depois.
+
+### Como cada tela funciona
+
+- **Carregamento**: a barra acende de 20 em 20% (5 blocos da arte); o número mostra o progresso real. Dura no mínimo 2 s.
+- **Painel**: card bloqueado treme ao toque; o próximo card disponível pulsa e fica em "modo destaque" (resto da tela escurecido). Ao voltar de uma criatura vista pela 1ª vez, a silhueta vira a arte colorida com animação. Troféu acende (dourado, feito em CSS) quando todas forem vistas.
+- **Tela do animal**: arrastar em qualquer lugar gira o modelo; pinça/roda dá zoom (`OrbitControls`). Três pontos de curiosidade (`head`, `body`, `tail`) ficam presos ao modelo via `<Html>` do drei; a posição é `at: [x, y, z]` em fração do meio-tamanho do modelo (-1 a 1), ajustada por criatura em `creatures.js`. Ponto cinza pulsando = não lido; verde = lido. O card digita o texto letra a letra (tocar mostra tudo), a seta vai para o próximo ponto, tocar no fundo fecha. Criaturas sem modelo mostram "Modelo 3D em breve!".
+
+### Pendências
+
+- **Modal de parabéns** (Figma: componente "Congratulations Card", troféu grande, botão COLETAR) — ainda não feito.
+- **Textos de curiosidade**: hoje são de exemplo (`curiosity.placeholderText` em `pt-BR.js`). Textos revisados do museu entram em `creatures.<id>.curiosities.<head|body|tail>` com `title` e `text`.
+- **Modelos 3D** das outras 5 criaturas; ao chegarem, preencher `modelUrl` e ajustar `curiosityPoints` olhando o modelo.
+- **Tempos do timer** (30 s / 5 s) a confirmar com o museu (o fluxograma fala em 1 min).
+- **Modal de inatividade**: montado com a placa do modal de idioma; o Figma tem um componente "Modal" próprio e um "Confirm Button" (SIM) ainda não usados.
+- **Texto dentro de imagem**: o subtítulo da tela inicial e a placa "GRRR!" são imagens; não mudam com o idioma.
+- **Peso**: `fossil-background.png` (3,8 MB), o bundle JS (> 1 MB) e `megatherium.glb` (24 MB) precisam ser comprimidos.
+- **Licenças**: o fundo de selva tem copyright Freepik nos metadados; a fonte "Berlin Sans FB" do Figma é paga e foi trocada pela Belanosima.
+- **Artes reveladas** foram exportadas em 1x (113 px); se ficarem borradas em telas grandes, reexportar em 2x com os mesmos nomes.
 
 ## Design (Figma)
 
@@ -42,6 +75,8 @@ Arquivo: https://www.figma.com/design/RHioi52YxvsZjw3Wf1Wimu/Projeto-Museu-Emili
 - Página **FLUXOGRAMA**: o fluxo do usuário, com regras e anotações.
 
 Ao implementar uma tela, consulte o Figma pelo MCP (`get_design_context` / `get_screenshot`) em vez de adivinhar o layout.
+
+**Limite do MCP:** a conta é do plano **Starter**, que bloqueia o MCP depois de poucas leituras (aconteceu após ~10 chamadas). Economize: leia o **frame inteiro da tela** de uma vez (traz layout e URLs dos assets), não componente por componente, e baixe os assets logo (as URLs expiram em 7 dias). Se o Figma bloquear, não adivinhe a arte: peça ao dono para exportar as imagens (PNG 2x, sem texto dentro) para `src/assets/images/`.
 
 ### Estilo visual
 
@@ -56,7 +91,7 @@ Selva amazônica escura (fundos verde-escuros com folhagem), placas de **madeira
    - A imagem da criatura fica oculta (silhueta) até o usuário ver o modelo 3D dela.
    - Pode haver um "modo destaque" que escurece a tela e ilumina só o próximo card disponível.
    - Troféu no canto superior direito: começa apagado e brilha quando todas as criaturas forem desbloqueadas.
-   - **Timer de inatividade** no canto superior esquerdo: depois de 30 s sem interação aparece o modal "Ei, tem alguém aí?", com contagem regressiva e botão **SIM**. Se ninguém responder, o progresso (desbloqueios e conquistas) é zerado e o jogo volta para a tela inicial. O fluxograma fala em contagem de 1 min; o protótipo mostra "O jogo resetará em 5...". Confirme o tempo com o time antes de implementar.
+   - **Timer de inatividade** no canto superior esquerdo: depois de 30 s sem interação aparece o modal "Ei, tem alguém aí?", com contagem regressiva e botão **SIM**. Se ninguém responder, o progresso (desbloqueios e conquistas) é zerado e o jogo volta para a tela inicial. O fluxograma fala em contagem de 1 min; o protótipo mostra "O jogo resetará em 5...". Implementado com 30 s + 5 s (em `src/game/config.js`), ainda a confirmar com o time.
 4. **Tela do animal**: modelo 3D da criatura sobre o fundo da selva e botão **VOLTAR** (placa de madeira) para o painel.
    - O usuário pode girar e dar zoom no modelo.
    - **Pontos de curiosidade**: bolinhas que pulsam presas ao modelo, que acompanham a rotação e o zoom. Tocar numa delas abre um **card de curiosidade** (título + texto, ex.: "Ancestralidade"), com efeito de máquina de escrever e seta para avançar.
@@ -67,7 +102,13 @@ Selva amazônica escura (fundos verde-escuros com folhagem), placas de **madeira
 
 Tigre-dente-de-sabre (Smilodon), tatu antigo (Doedicurus/gliptodonte), jacaré antigo, ave-do-terror, preguiça-gigante (Megatherium) e Titanoboa: 6 no protótipo (o fluxograma mostra 7). Por enquanto só a preguiça-gigante tem modelo 3D. Os textos de curiosidade devem ser revisados pelo museu: não invente fatos científicos, use textos de exemplo marcados como tal.
 
-Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **INICIAR**; "BEATS game" → **BEASTS**.
+Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **INICIAR**; "BEATS game" → **BEASTS**; "ldioma" → **Idioma**.
+
+## Testar no navegador
+
+- Suba o servidor no WSL (`npm run dev`) e abra http://localhost:5173. Se a porta 5173 já estiver em uso, há um servidor antigo rodando: use-o (ele recarrega o código sozinho) ou pare com `pkill -f vite`.
+- Cliques feitos por script (`element.click()`) **não** contam como toque para o timer de inatividade; testes longos por script fazem o modal "Ei, tem alguém aí?" aparecer.
+- Com o painel do navegador oculto, as capturas de tela saem desatualizadas e os timers da página ficam lentos.
 
 ## Cuidados
 

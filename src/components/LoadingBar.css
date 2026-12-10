@@ -1,0 +1,15 @@
+.loading-bar {
+  width: 790px;
+  height: 100px;
+}
+
+.loading-bar__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loading-bar__fill {
+  transition: clip-path 250ms ease-out;
+}

@@ -1,0 +1,62 @@
+.idle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+/* Positions in Figma pixels, inside the 626×520 modal. */
+.idle-modal {
+  left: 327px;
+  top: 130px;
+  width: 626px;
+  height: 540px;
+}
+
+.idle-modal > * {
+  position: absolute;
+}
+
+.idle-modal__sign {
+  left: 28px;
+  top: 0;
+  width: 570px;
+  height: auto;
+  pointer-events: none;
+}
+
+.idle-modal__title,
+.idle-modal__countdown {
+  left: 58px;
+  width: 510px;
+  margin: 0;
+  text-align: center;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.idle-modal__title {
+  top: 105px;
+  font-size: 50px;
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--color-orange-light) 0%, var(--color-orange) 60.577%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 var(--color-wine));
+}
+
+.idle-modal__countdown {
+  top: 200px;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--color-text-light);
+  text-shadow: 0 3px 0 var(--color-wine);
+}
+
+/* The 432×176 wood button at 75%. */
+.idle-modal__yes {
+  left: 151px;
+  top: 320px;
+  transform-origin: top left;
+  scale: 0.75;
+}

@@ -1,0 +1,66 @@
+.idle-timer {
+  width: 72px;
+  height: 96px;
+  pointer-events: none;
+}
+
+.idle-timer img {
+  position: absolute;
+  height: auto;
+}
+
+.idle-timer__display {
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+/* The hand turns around its pivot dot, at the center of the dial. */
+.idle-timer__hand {
+  left: 43.06%;
+  top: 37px;
+  width: 12.5%;
+  transform-origin: 50% 62%;
+  animation: idle-timer-turn linear forwards;
+}
+
+.idle-timer__shadow {
+  left: 16.67%;
+  top: 33px;
+  width: 66.66%;
+  opacity: 0.25;
+}
+
+.idle-timer__shine {
+  left: 19.44%;
+  top: 35px;
+  width: 51.39%;
+}
+
+.idle-timer--ringing {
+  animation: idle-timer-ring 300ms ease-in-out infinite;
+}
+
+@keyframes idle-timer-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes idle-timer-ring {
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle-timer--ringing {
+    animation: none;
+  }
+}

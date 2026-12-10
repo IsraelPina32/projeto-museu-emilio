@@ -5,7 +5,7 @@
   transition: transform 120ms ease-out;
 }
 
-.creature-card img {
+.creature-card > * {
   position: absolute;
   pointer-events: none;
 }
@@ -29,10 +29,17 @@
   opacity: 0.81;
 }
 
-/* Placeholder look for a seen creature until its revealed art exists. */
-.creature-card--seen .creature-card__silhouette {
-  opacity: 1;
-  filter: drop-shadow(0 0 3px #ffd36b) drop-shadow(0 0 6px #ffba31);
+/*
+ * Colored art exported from Figma at 1x: shown at its own size (most are
+ * 113px, some have extra margin), centered where the silhouette is.
+ */
+.creature-card__revealed {
+  left: 71.5px;
+  top: 60.5px;
+  width: auto;
+  height: auto;
+  max-width: none;
+  translate: -50% -50%;
 }
 
 .creature-card__padlock {
@@ -55,6 +62,15 @@
   animation: creature-card-shake 400ms ease-in-out;
 }
 
+/* Reveal: the silhouette fades out while the creature pops in. */
+.creature-card--just-revealed .creature-card__silhouette {
+  animation: creature-card-hide 700ms ease-in forwards;
+}
+
+.creature-card--just-revealed .creature-card__revealed {
+  animation: creature-card-reveal 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 @keyframes creature-card-pulse {
   50% {
     transform: scale(1.05);
@@ -72,9 +88,33 @@
   }
 }
 
+@keyframes creature-card-hide {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes creature-card-reveal {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .creature-card--available,
   .creature-card--shaking {
     animation: none;
+  }
+
+  .creature-card--just-revealed .creature-card__silhouette,
+  .creature-card--just-revealed .creature-card__revealed {
+    animation-duration: 1ms;
   }
 }

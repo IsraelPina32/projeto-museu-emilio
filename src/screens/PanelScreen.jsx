@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import CreatureCard from '../components/CreatureCard.jsx'
+import IdleTimer from '../components/IdleTimer.jsx'
 import ImageButton from '../components/ImageButton.jsx'
 import Stage from '../components/Stage.jsx'
 import Trophy from '../components/Trophy.jsx'
@@ -29,7 +30,7 @@ function getCardPosition(index) {
 
 // Figma: "Tela secundária - display creatures" (normal and highlight modes).
 export default function PanelScreen() {
-  const { state, openCreature } = useGame()
+  const { state, openCreature, clearJustRevealed } = useGame()
   const texts = useTexts()
   const [languageModalOpen, setLanguageModalOpen] = useState(false)
   const won = allCreaturesSeen(state)
@@ -68,7 +69,10 @@ export default function PanelScreen() {
             <CreatureCard
               key={creature.id}
               silhouette={creature.silhouette}
+              revealed={creature.revealed}
               status={status}
+              justRevealed={creature.id === state.justRevealedId}
+              onRevealEnd={clearJustRevealed}
               label={label}
               onPress={() => openCreature(creature.id)}
               style={getCardPosition(index)}
@@ -76,6 +80,8 @@ export default function PanelScreen() {
           )
         })}
       </div>
+
+      <IdleTimer className="panel-screen__timer" label={texts.idle.timerLabel} />
 
       <Trophy
         className="panel-screen__trophy"

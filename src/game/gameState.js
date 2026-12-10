@@ -16,6 +16,9 @@ export const initialState = {
   // `seenCount` of CREATURES. Seeing a creature unlocks the next one.
   seenCount: 0,
   currentCreatureId: null,
+  // Creature seen for the first time on the last visit, so the panel can
+  // play its reveal animation once back.
+  justRevealedId: null,
 }
 
 export function gameReducer(state, action) {
@@ -28,13 +31,17 @@ export function gameReducer(state, action) {
       const index = CREATURES.findIndex((creature) => creature.id === action.creatureId)
       // Locked creatures cannot be opened.
       if (index < 0 || index > state.seenCount) return state
+      const firstTime = index === state.seenCount
       return {
         ...state,
         screen: SCREENS.CREATURE,
         currentCreatureId: action.creatureId,
-        seenCount: Math.max(state.seenCount, index + 1),
+        seenCount: firstTime ? state.seenCount + 1 : state.seenCount,
+        justRevealedId: firstTime ? action.creatureId : null,
       }
     }
+    case 'clearJustRevealed':
+      return { ...state, justRevealedId: null }
     case 'reset':
       // Assets are already loaded, so a reset goes back to the start screen.
       return { ...initialState, screen: SCREENS.START }

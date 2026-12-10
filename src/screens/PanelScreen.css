@@ -61,6 +61,11 @@
     top 300ms ease-out;
 }
 
+.panel-screen__timer {
+  left: 46px;
+  top: 40px;
+}
+
 .panel-screen__trophy {
   left: 1119px;
   top: 40px;

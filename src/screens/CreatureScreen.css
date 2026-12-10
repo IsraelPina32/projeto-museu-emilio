@@ -1,0 +1,19 @@
+.creature-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.creature-screen__canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+}
+
+.creature-screen__back {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  transform-origin: top right;
+  scale: 0.6;
+}

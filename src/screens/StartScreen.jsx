@@ -40,7 +40,7 @@ export default function StartScreen() {
       <WoodButton
         className="start-screen__start"
         label={texts.start.startButton}
-        onPress={() => goTo(SCREENS.CREATURE)}
+        onPress={() => goTo(SCREENS.PANEL)}
       />
 
       <ImageButton

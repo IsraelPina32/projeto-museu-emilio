@@ -1,0 +1,51 @@
+.trophy {
+  width: 115px;
+  height: 88px;
+}
+
+.trophy > * {
+  position: absolute;
+}
+
+.trophy__shape {
+  left: -1px;
+  top: 0;
+  width: 115px;
+  height: 88px;
+}
+
+.trophy__circle {
+  left: 43px;
+  top: 21px;
+  width: 29px;
+  height: 29px;
+}
+
+/* No golden art in the design yet: the trophy shape filled with gold. */
+.trophy__gold {
+  left: -1px;
+  top: 0;
+  width: 115px;
+  height: 88px;
+  background: linear-gradient(180deg, #fff2a8 0%, var(--color-orange-light) 45%, var(--color-orange) 100%);
+  mask: var(--trophy-mask) center / contain no-repeat;
+  -webkit-mask: var(--trophy-mask) center / contain no-repeat;
+}
+
+.trophy--won {
+  filter: drop-shadow(0 0 12px rgba(255, 186, 49, 0.9));
+  animation: trophy-glow 1.8s ease-in-out infinite;
+}
+
+@keyframes trophy-glow {
+  50% {
+    filter: drop-shadow(0 0 24px rgba(255, 186, 49, 1));
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trophy--won {
+    animation: none;
+  }
+}

@@ -24,8 +24,24 @@ const ptBR = {
     title: 'Idioma',
     chooseLanguage: 'Escolher idioma',
   },
+  panel: {
+    title: 'GRRR! Toque e revele a fera!',
+    trophyLocked: 'Troféu: veja todas as criaturas para ganhar',
+    trophyWon: 'Troféu conquistado!',
+    lockedCreature: 'Criatura bloqueada',
+    newCreature: 'Nova criatura! Toque para revelar',
+  },
   creature: {
     backButton: 'VOLTAR',
+    modelComingSoon: 'Modelo 3D em breve!',
+  },
+  creatures: {
+    smilodon: { name: 'Tigre-dente-de-sabre' },
+    doedicurus: { name: 'Tatu antigo' },
+    caiman: { name: 'Jacaré antigo' },
+    terrorBird: { name: 'Ave-do-terror' },
+    megatherium: { name: 'Preguiça-gigante' },
+    titanoboa: { name: 'Titanoboa' },
   },
 }
 

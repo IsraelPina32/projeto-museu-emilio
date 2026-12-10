@@ -1,0 +1,80 @@
+.creature-card {
+  position: absolute;
+  width: 130px;
+  height: 135px;
+  transition: transform 120ms ease-out;
+}
+
+.creature-card img {
+  position: absolute;
+  pointer-events: none;
+}
+
+.creature-card__wood {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.creature-card--available .creature-card__wood {
+  filter: drop-shadow(0 4px 9px rgba(221, 208, 137, 0.8));
+}
+
+.creature-card__silhouette {
+  left: 15px;
+  top: 4px;
+  width: 113px;
+  height: 113px;
+  opacity: 0.81;
+}
+
+/* Placeholder look for a seen creature until its revealed art exists. */
+.creature-card--seen .creature-card__silhouette {
+  opacity: 1;
+  filter: drop-shadow(0 0 3px #ffd36b) drop-shadow(0 0 6px #ffba31);
+}
+
+.creature-card__padlock {
+  left: 97px;
+  top: 80px;
+  width: 53px;
+  height: 66px;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.25));
+}
+
+.creature-card:not(.creature-card--locked):active {
+  transform: scale(0.94);
+}
+
+.creature-card--available {
+  animation: creature-card-pulse 1.6s ease-in-out infinite;
+}
+
+.creature-card--shaking {
+  animation: creature-card-shake 400ms ease-in-out;
+}
+
+@keyframes creature-card-pulse {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes creature-card-shake {
+  20%,
+  60% {
+    transform: translateX(-6px) rotate(-3deg);
+  }
+  40%,
+  80% {
+    transform: translateX(6px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creature-card--available,
+  .creature-card--shaking {
+    animation: none;
+  }
+}

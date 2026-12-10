@@ -1,0 +1,106 @@
+import { useState } from 'react'
+import CreatureCard from '../components/CreatureCard.jsx'
+import ImageButton from '../components/ImageButton.jsx'
+import Stage from '../components/Stage.jsx'
+import Trophy from '../components/Trophy.jsx'
+import { CREATURES, getCreatureStatus } from '../game/creatures.js'
+import { allCreaturesSeen } from '../game/gameState.js'
+import { useGame, useTexts } from '../game/useGame.js'
+import LanguageModal from './LanguageModal.jsx'
+import gearButton from '../assets/images/gear-button.png'
+import jungleBackgroundNoLeaves from '../assets/images/jungle-background-no-leaves.png'
+import panelFrame from '../assets/images/panel-frame.png'
+import panelTitleSign from '../assets/images/panel-title-sign.png'
+import './PanelScreen.css'
+
+// Panel position on the stage and card positions inside the panel (Figma px).
+const PANEL_LEFT = 205
+const PANEL_TOP = 110
+const CARD_WIDTH = 130
+const CARD_HEIGHT = 135
+const CARD_COLUMNS = [172, 370, 552]
+const CARD_ROWS = [145, 339]
+
+function getCardPosition(index) {
+  const column = index % CARD_COLUMNS.length
+  const row = Math.floor(index / CARD_COLUMNS.length)
+  return { left: CARD_COLUMNS[column], top: CARD_ROWS[row] }
+}
+
+// Figma: "Tela secundária - display creatures" (normal and highlight modes).
+export default function PanelScreen() {
+  const { state, openCreature } = useGame()
+  const texts = useTexts()
+  const [languageModalOpen, setLanguageModalOpen] = useState(false)
+  const won = allCreaturesSeen(state)
+
+  // Highlight mode: darken everything except the next creature to discover.
+  const nextCard = won ? null : getCardPosition(state.seenCount)
+
+  return (
+    <Stage
+      className="panel-screen"
+      background={
+        <>
+          <img className="screen__background" src={jungleBackgroundNoLeaves} alt="" />
+          <div className="panel-screen__shade" />
+        </>
+      }
+      overlay={languageModalOpen && <LanguageModal onClose={() => setLanguageModalOpen(false)} />}
+    >
+      <div className="panel-screen__panel">
+        <img className="panel-screen__frame" src={panelFrame} alt="" />
+        <h1 className="panel-screen__title">
+          {/* The title is artwork for now; it becomes text when more languages arrive. */}
+          <img src={panelTitleSign} alt={texts.panel.title} />
+        </h1>
+
+        {CREATURES.map((creature, index) => {
+          const status = getCreatureStatus(index, state.seenCount)
+          const name = texts.creatures[creature.id].name
+          const label = {
+            seen: name,
+            available: texts.panel.newCreature,
+            locked: texts.panel.lockedCreature,
+          }[status]
+
+          return (
+            <CreatureCard
+              key={creature.id}
+              silhouette={creature.silhouette}
+              status={status}
+              label={label}
+              onPress={() => openCreature(creature.id)}
+              style={getCardPosition(index)}
+            />
+          )
+        })}
+      </div>
+
+      <Trophy
+        className="panel-screen__trophy"
+        won={won}
+        label={won ? texts.panel.trophyWon : texts.panel.trophyLocked}
+      />
+
+      <ImageButton
+        className="panel-screen__settings"
+        image={gearButton}
+        label={texts.start.settingsButton}
+        onPress={() => setLanguageModalOpen(true)}
+      />
+
+      {/* Drawn last so it dims everything, like in Figma; taps pass through. */}
+      {nextCard && (
+        <div
+          className="panel-screen__highlight"
+          style={{
+            left: PANEL_LEFT + nextCard.left + CARD_WIDTH / 2,
+            top: PANEL_TOP + nextCard.top + CARD_HEIGHT / 2,
+          }}
+          aria-hidden="true"
+        />
+      )}
+    </Stage>
+  )
+}

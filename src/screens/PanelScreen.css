@@ -1,0 +1,74 @@
+.panel-screen {
+  background-color: var(--color-jungle-dark);
+}
+
+.panel-screen__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 100%);
+  pointer-events: none;
+}
+
+/* Figma: "Painel Animais - Opção 3", 870×612 at 205,110. */
+.panel-screen__panel {
+  left: 205px;
+  top: 110px;
+  width: 870px;
+  height: 612px;
+  filter: drop-shadow(0 4px 38.5px #5a9753);
+}
+
+.panel-screen__frame {
+  position: absolute;
+  left: 0;
+  top: 6.42px;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.panel-screen__title {
+  position: absolute;
+  left: 1.52%;
+  right: 1.49%;
+  top: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.panel-screen__title img {
+  width: 100%;
+  height: auto;
+  transform: translateY(17px) rotate(-2.39deg);
+  filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.25));
+}
+
+/*
+ * Highlight mode: a 160×160 hole around the next card, everything else
+ * darkened (Figma: "sombra de destaque", black at 40%). Taps go through.
+ */
+.panel-screen__highlight {
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 4000px rgba(0, 0, 0, 0.4),
+    inset 0 0 24px rgba(255, 233, 196, 0.5);
+  pointer-events: none;
+  transition:
+    left 300ms ease-out,
+    top 300ms ease-out;
+}
+
+.panel-screen__trophy {
+  left: 1119px;
+  top: 40px;
+}
+
+.panel-screen__settings {
+  left: 1154px;
+  top: 712px;
+  width: 80px;
+  height: 80px;
+}

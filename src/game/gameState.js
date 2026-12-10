@@ -1,8 +1,10 @@
+import { CREATURES } from './creatures.js'
 import { DEFAULT_LANGUAGE } from '../i18n/languages.js'
 
 export const SCREENS = {
   LOADING: 'loading',
   START: 'start',
+  PANEL: 'panel',
   CREATURE: 'creature',
 }
 
@@ -10,6 +12,10 @@ export const SCREENS = {
 export const initialState = {
   screen: SCREENS.LOADING,
   language: DEFAULT_LANGUAGE,
+  // Creatures are unlocked in order, so the ones seen are always the first
+  // `seenCount` of CREATURES. Seeing a creature unlocks the next one.
+  seenCount: 0,
+  currentCreatureId: null,
 }
 
 export function gameReducer(state, action) {
@@ -18,10 +24,25 @@ export function gameReducer(state, action) {
       return { ...state, screen: action.screen }
     case 'setLanguage':
       return { ...state, language: action.language }
+    case 'openCreature': {
+      const index = CREATURES.findIndex((creature) => creature.id === action.creatureId)
+      // Locked creatures cannot be opened.
+      if (index < 0 || index > state.seenCount) return state
+      return {
+        ...state,
+        screen: SCREENS.CREATURE,
+        currentCreatureId: action.creatureId,
+        seenCount: Math.max(state.seenCount, index + 1),
+      }
+    }
     case 'reset':
       // Assets are already loaded, so a reset goes back to the start screen.
       return { ...initialState, screen: SCREENS.START }
     default:
       throw new Error(`Unknown game action: ${action.type}`)
   }
+}
+
+export function allCreaturesSeen(state) {
+  return state.seenCount >= CREATURES.length
 }

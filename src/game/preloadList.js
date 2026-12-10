@@ -10,6 +10,12 @@ import logoMuseuGoeldi from '../assets/images/logo-museu-goeldi.png'
 import sideShadow from '../assets/images/side-shadow.png'
 import woodButton from '../assets/images/wood-button.png'
 import woodSign from '../assets/images/wood-sign.png'
+import creatureCard from '../assets/images/creature-card.png'
+import jungleBackgroundNoLeaves from '../assets/images/jungle-background-no-leaves.png'
+import padlock from '../assets/images/padlock.png'
+import panelFrame from '../assets/images/panel-frame.png'
+import panelTitleSign from '../assets/images/panel-title-sign.png'
+import trophy from '../assets/images/trophy.svg'
 
 // Everything the loading screen fetches before the game starts.
 export const PRELOAD_IMAGES = [
@@ -23,7 +29,14 @@ export const PRELOAD_IMAGES = [
   sideShadow,
   woodButton,
   woodSign,
+  creatureCard,
+  jungleBackgroundNoLeaves,
+  padlock,
+  panelFrame,
+  panelTitleSign,
+  trophy,
   ...LANGUAGES.map((language) => language.flag),
+  ...CREATURES.map((creature) => creature.silhouette),
 ]
 
-export const PRELOAD_MODELS = CREATURES.map((creature) => creature.modelUrl)
+export const PRELOAD_MODELS = CREATURES.map((creature) => creature.modelUrl).filter(Boolean)

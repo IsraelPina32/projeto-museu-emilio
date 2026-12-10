@@ -29,7 +29,7 @@ Antes de dar uma tarefa por concluída, rode `npm run lint` e `npm run build`. A
 
 ## Estado atual do código
 
-Fluxo pronto: **carregamento → tela inicial (+ modal de idioma) → painel de criaturas → tela do animal**, com timer de inatividade. Falta o modal de parabéns (ver "Pendências").
+Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel de criaturas → tela do animal → modal de parabéns**, com timer de inatividade.
 
 ### Estrutura
 
@@ -46,7 +46,7 @@ Fluxo pronto: **carregamento → tela inicial (+ modal de idioma) → painel de 
 - `src/components/`: peças reutilizáveis.
   - `Stage.jsx` + `useStageScale.js`: cada tela é desenhada em **pixels do Figma (1280×832)** e escalada para caber. `background` cobre a tela toda; `overlay` é para modais. A escala fica na variável CSS `--stage-scale`. O `.stage` não recebe toques (só os filhos), para não bloquear a cena 3D.
   - `WoodButton` (INICIAR, SIM), `BackButton` (VOLTAR), `ImageButton` (engrenagem, X), `Modal` (fundo desfocado), `BrandLogo`, `LoadingBar`, `CreatureCard`, `Trophy`, `IdleTimer`, `CreatureModel`, `CuriosityPoint`, `CuriosityCard`.
-- `src/screens/`: `LoadingScreen`, `StartScreen`, `LanguageModal`, `PanelScreen`, `CreatureScreen`, `IdleModal`. Cada tela tem seu `.css` com posições copiadas do Figma.
+- `src/screens/`: `LoadingScreen`, `StartScreen`, `LanguageModal`, `PanelScreen`, `CreatureScreen`, `IdleModal`, `CongratulationsModal`. Cada tela tem seu `.css` com posições copiadas do Figma.
 - `src/assets/images/`: imagens exportadas do Figma, com nomes em inglês.
 - `public/models/`: só existe **`megatherium.glb`** (24 MB). `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` se perderam e foram removidos também do histórico do git. Não tente recuperá-los; novos modelos virão depois.
 
@@ -54,11 +54,11 @@ Fluxo pronto: **carregamento → tela inicial (+ modal de idioma) → painel de 
 
 - **Carregamento**: a barra acende de 20 em 20% (5 blocos da arte); o número mostra o progresso real. Dura no mínimo 2 s.
 - **Painel**: card bloqueado treme ao toque; o próximo card disponível pulsa e fica em "modo destaque" (resto da tela escurecido). Ao voltar de uma criatura vista pela 1ª vez, a silhueta vira a arte colorida com animação. Troféu acende (dourado, feito em CSS) quando todas forem vistas.
+- **Parabéns**: quando a última criatura termina de revelar, o painel espera 1,2 s (`CONGRATULATIONS_DELAY_MS`) e abre o modal com o troféu grande. Tocar fora não fecha; **COLETAR** chama `reset` (zera o progresso e volta à tela inicial para a próxima criança).
 - **Tela do animal**: arrastar em qualquer lugar gira o modelo; pinça/roda dá zoom (`OrbitControls`). Três pontos de curiosidade (`head`, `body`, `tail`) ficam presos ao modelo via `<Html>` do drei; a posição é `at: [x, y, z]` em fração do meio-tamanho do modelo (-1 a 1), ajustada por criatura em `creatures.js`. Ponto cinza pulsando = não lido; verde = lido. O card digita o texto letra a letra (tocar mostra tudo), a seta vai para o próximo ponto, tocar no fundo fecha. Criaturas sem modelo mostram "Modelo 3D em breve!".
 
 ### Pendências
 
-- **Modal de parabéns** (Figma: componente "Congratulations Card", troféu grande, botão COLETAR) — ainda não feito.
 - **Textos de curiosidade**: hoje são de exemplo (`curiosity.placeholderText` em `pt-BR.js`). Textos revisados do museu entram em `creatures.<id>.curiosities.<head|body|tail>` com `title` e `text`.
 - **Modelos 3D** das outras 5 criaturas; ao chegarem, preencher `modelUrl` e ajustar `curiosityPoints` olhando o modelo.
 - **Tempos do timer** (30 s / 5 s) a confirmar com o museu (o fluxograma fala em 1 min).

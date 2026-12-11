@@ -48,7 +48,13 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
   - `WoodButton` (INICIAR, SIM), `BackButton` (VOLTAR), `ImageButton` (engrenagem, X), `Modal` (fundo desfocado), `BrandLogo`, `LoadingBar`, `CreatureCard`, `Trophy`, `IdleTimer`, `CreatureModel`, `CuriosityPoint`, `CuriosityCard`.
 - `src/screens/`: `LoadingScreen`, `StartScreen`, `LanguageModal`, `PanelScreen`, `CreatureScreen`, `IdleModal`, `CongratulationsModal`. Cada tela tem seu `.css` com posições copiadas do Figma.
 - `src/assets/images/`: imagens exportadas do Figma, com nomes em inglês.
-- `public/models/`: só existe **`megatherium.glb`** (24 MB). `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` se perderam e foram removidos também do histórico do git. Não tente recuperá-los; novos modelos virão depois.
+- `public/models/`: `smilodon.glb`, `terror_bird.glb`, `megatherium.glb` e `titanoboa.glb` (do Sketchfab, menos a preguiça), **comprimidos** com Meshopt + texturas WebP (0,7 a 2,5 MB cada). Os originais ficam fora do git, em `~/projects/models-originals/`. Faltam o tatu antigo (Doedicurus) e o Purussauro. Os antigos `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` corrompidos foram removidos do histórico do git; não tente recuperá-los.
+- **Comprimir um modelo novo** (no WSL), guardando o original em `~/projects/models-originals/`:
+  ```bash
+  npx @gltf-transform/cli@4 optimize ~/projects/models-originals/X.glb public/models/X.glb \
+    --compress meshopt --texture-compress webp --texture-size 2048
+  ```
+  Em modelos **com esqueleto/animação**, acrescente `--simplify false`: a simplificação deforma a malha (aconteceu com a Titanoboa). Use Meshopt, não Draco: o decodificador Draco do drei vem de um CDN e o jogo precisa funcionar offline.
 
 ### Como cada tela funciona
 
@@ -60,11 +66,12 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
 ### Pendências
 
 - **Textos de curiosidade**: hoje são de exemplo (`curiosity.placeholderText` em `pt-BR.js`). Textos revisados do museu entram em `creatures.<id>.curiosities.<head|body|tail>` com `title` e `text`.
-- **Modelos 3D** das outras 5 criaturas; ao chegarem, preencher `modelUrl` e ajustar `curiosityPoints` olhando o modelo.
+- **Modelos 3D do tatu antigo e do Purussauro**: sem opção gratuita confiável no Sketchfab; pedir ao museu (escaneamentos de réplicas), comprar ou encomendar. Não usar modelos tirados de jogos (ARK, Jurassic World, Turok etc.), mesmo com licença "CC BY" no site.
+- **Licença NC**: o tigre (CC BY-NC-SA) e a Titanoboa (CC BY-NC) são "não comercial"; falta o museu confirmar que o uso serve. A ave-do-terror é CC BY (livre com crédito).
 - **Tempos do timer** (30 s / 5 s) a confirmar com o museu (o fluxograma fala em 1 min).
 - **Modal de inatividade**: montado com a placa do modal de idioma; o Figma tem um componente "Modal" próprio e um "Confirm Button" (SIM) ainda não usados.
 - **Texto dentro de imagem**: o subtítulo da tela inicial e a placa "GRRR!" são imagens; não mudam com o idioma.
-- **Peso**: `fossil-background.png` (3,8 MB), o bundle JS (> 1 MB) e `megatherium.glb` (24 MB) precisam ser comprimidos.
+- **Peso**: `fossil-background.png` (3,8 MB) e o bundle JS (> 1 MB) precisam ser comprimidos. Os modelos já foram.
 - **Licenças**: o fundo de selva tem copyright Freepik nos metadados; a fonte "Berlin Sans FB" do Figma é paga e foi trocada pela Belanosima.
 - **Artes reveladas** foram exportadas em 1x (113 px); se ficarem borradas em telas grandes, reexportar em 2x com os mesmos nomes.
 
@@ -100,7 +107,7 @@ Selva amazônica escura (fundos verde-escuros com folhagem), placas de **madeira
 
 ### Criaturas previstas no painel
 
-Tigre-dente-de-sabre (Smilodon), tatu antigo (Doedicurus/gliptodonte), jacaré antigo, ave-do-terror, preguiça-gigante (Megatherium) e Titanoboa: 6 no protótipo (o fluxograma mostra 7). Por enquanto só a preguiça-gigante tem modelo 3D. Os textos de curiosidade devem ser revisados pelo museu: não invente fatos científicos, use textos de exemplo marcados como tal.
+Tigre-dente-de-sabre (Smilodon), tatu antigo (Doedicurus/gliptodonte), Purussauro (*Purussaurus brasiliensis*, jacaré gigante da Amazônia; no código, id `purussaurus`), ave-do-terror, preguiça-gigante (Megatherium) e Titanoboa: 6 no protótipo (o fluxograma mostra 7). Por enquanto só a preguiça-gigante tem modelo 3D. Os textos de curiosidade devem ser revisados pelo museu: não invente fatos científicos, use textos de exemplo marcados como tal.
 
 Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **INICIAR**; "BEATS game" → **BEASTS**; "ldioma" → **Idioma**.
 
@@ -112,7 +119,8 @@ Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **
 
 ## Cuidados
 
-- **Peso dos modelos**: `megatherium.glb` tem 24 MB, pesado demais para a web. Prefira modelos comprimidos (Draco/Meshopt, ex.: `npx gltf-transform optimize`), pré-carregue com `useGLTF.preload` durante a tela de carregamento e evite carregar todos de uma vez fora dela.
+- **Peso dos modelos**: sempre comprima antes de colocar em `public/models/` (ver comando acima), pré-carregue com `useGLTF.preload` durante a tela de carregamento e evite carregar todos de uma vez fora dela.
+- **Cada modelo novo** precisa, em `creatures.js`: `modelUrl`; `modelRotation` se vier deitado ou de costas (padrão: cabeça para a esquerda, como a preguiça); `modelPoseTime` se tiver animação (congela numa pose); `curiosityPoints` ajustados olhando a tela; e `modelCredit` com autor e licença, mostrado no canto da tela do animal.
 - O jogo precisa funcionar **offline no totem**, então não dependa de CDNs nem de recursos externos em tempo de execução.
 - Estado do jogo (desbloqueios, troféu, idioma) num só lugar, que o reset por inatividade consiga zerar de uma vez.
 

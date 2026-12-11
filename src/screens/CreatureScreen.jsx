@@ -93,6 +93,8 @@ export default function CreatureScreen() {
                 <Suspense fallback={null}>
                   <CreatureModel
                     url={creature.modelUrl}
+                    rotation={creature.modelRotation}
+                    poseTime={creature.modelPoseTime}
                     rotationRef={rotation}
                     points={points}
                     renderPoint={(point) => (
@@ -115,6 +117,10 @@ export default function CreatureScreen() {
       <h1 className="visually-hidden">{creature && texts.creatures[creature.id].name}</h1>
 
       {!creature?.modelUrl && <p className="creature-screen__coming-soon">{texts.creature.modelComingSoon}</p>}
+
+      {creature?.modelCredit && (
+        <p className="creature-screen__credit">{texts.creature.modelCredit(creature.modelCredit)}</p>
+      )}
 
       <BackButton
         className="creature-screen__back"

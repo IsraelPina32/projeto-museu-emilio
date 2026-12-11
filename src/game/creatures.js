@@ -1,4 +1,4 @@
-import silhouetteCaiman from '../assets/images/silhouette-caiman.png'
+import silhouettePurussaurus from '../assets/images/silhouette-purussaurus.png'
 import silhouetteDoedicurus from '../assets/images/silhouette-doedicurus.png'
 import silhouetteMegatherium from '../assets/images/silhouette-megatherium.png'
 import silhouetteSmilodon from '../assets/images/silhouette-smilodon.png'
@@ -33,25 +33,79 @@ const DEFAULT_CURIOSITY_POINTS = [
 /**
  * Creatures in panel order (left to right, top to bottom), which is also the
  * unlock order. Names live in the i18n files under `creatures.<id>`.
- * `modelUrl` is null until the creature's 3D model arrives.
+ * `modelUrl` is null until the creature's 3D model arrives. Optional:
+ * `modelRotation` ([x, y, z] radians) for models exported lying down or
+ * facing away, and `modelPoseTime` (seconds) to freeze an animated model in
+ * a pose from its animation. `modelCredit` is shown on the creature screen:
+ * Creative Commons licenses require crediting the author. Original files
+ * live outside the repo (~/projects/models-originals); the .glb files here
+ * were compressed with gltf-transform (meshopt + webp).
  */
 export const CREATURES = [
-  { id: 'smilodon', silhouette: silhouetteSmilodon, revealed: revealed('smilodon'), modelUrl: null },
+  {
+    id: 'smilodon',
+    silhouette: silhouetteSmilodon,
+    revealed: revealed('smilodon'),
+    modelUrl: '/models/smilodon.glb',
+    modelRotation: [0, -Math.PI / 2, 0],
+    modelPoseTime: 0,
+    // https://sketchfab.com/3d-models/ice-age-big-cat-2887bc87fbba4118905a49924a2cb0b9
+    modelCredit: '"Ice Age Big Cat", kenchoo (Sketchfab) - CC BY-NC-SA 4.0',
+    curiosityPoints: [
+      { id: 'head', at: [-0.75, 0.62, 0] },
+      { id: 'body', at: [0.05, 0.45, 0] },
+      { id: 'tail', at: [0.86, 0.32, 0] },
+    ],
+  },
   { id: 'doedicurus', silhouette: silhouetteDoedicurus, revealed: revealed('doedicurus'), modelUrl: null },
-  { id: 'caiman', silhouette: silhouetteCaiman, revealed: revealed('caiman'), modelUrl: null },
-  { id: 'terrorBird', silhouette: silhouetteTerrorBird, revealed: revealed('terror-bird'), modelUrl: null },
+  {
+    id: 'purussaurus',
+    silhouette: silhouettePurussaurus,
+    revealed: revealed('purussaurus'),
+    modelUrl: null,
+  },
+  {
+    id: 'terrorBird',
+    silhouette: silhouetteTerrorBird,
+    revealed: revealed('terror-bird'),
+    modelUrl: '/models/terror_bird.glb',
+    modelRotation: [0, Math.PI / 2, 0],
+    // https://sketchfab.com/3d-models/patagornis-marshi-terror-bird-31a09128a2114480b62feeef92a9fba0
+    modelCredit: '"Patagornis marshi", Museo [UV] Historia Natural / Julio Pitarch Reig (Sketchfab) - CC BY 4.0',
+    curiosityPoints: [
+      { id: 'head', at: [-0.72, 0.72, 0] },
+      { id: 'body', at: [0.45, 0.62, 0] },
+      { id: 'tail', at: [0.9, 0.12, 0] },
+    ],
+  },
   {
     id: 'megatherium',
     silhouette: silhouetteMegatherium,
     revealed: revealed('megatherium'),
     modelUrl: '/models/megatherium.glb',
     curiosityPoints: [
-      { id: 'head', at: [-0.5, 0.28, 0] },
+      { id: 'head', at: [-0.85, 0.4, 0] },
       { id: 'body', at: [0, 0.6, 0] },
       { id: 'tail', at: [0.62, 0.12, 0] },
     ],
   },
-  { id: 'titanoboa', silhouette: silhouetteTitanoboa, revealed: revealed('titanoboa'), modelUrl: null },
+  {
+    id: 'titanoboa',
+    silhouette: silhouetteTitanoboa,
+    revealed: revealed('titanoboa'),
+    modelUrl: '/models/titanoboa.glb',
+    // Tilted toward the camera: the snake slithers flat on the ground, so a
+    // side view would show a straight line.
+    modelRotation: [0.9, 0, 0],
+    modelPoseTime: 1,
+    // https://sketchfab.com/3d-models/snake-titanoboa-by-dino-raul-ce8d56f440ea4259b3e328eb9a1a90ca
+    modelCredit: '"Snake Titanoboa by Dino Raul", Raul Lunia / kenchoo (Sketchfab) - CC BY-NC 4.0',
+    curiosityPoints: [
+      { id: 'head', at: [-0.9, -0.1, 0] },
+      { id: 'body', at: [-0.05, 0.5, 0] },
+      { id: 'tail', at: [0.85, 0.05, 0] },
+    ],
+  },
 ]
 
 export function getCuriosityPoints(creature) {

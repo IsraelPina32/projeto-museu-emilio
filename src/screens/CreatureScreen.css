@@ -28,6 +28,18 @@
   text-shadow: 0 3px 0 var(--color-wine);
 }
 
+/* Author credit required by the model's Creative Commons license. */
+.creature-screen__credit {
+  left: 24px;
+  bottom: 16px;
+  max-width: 700px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
 /* Figma: Back Button at 960,40. */
 .creature-screen__back {
   left: 960px;

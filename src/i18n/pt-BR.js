@@ -46,6 +46,7 @@ const ptBR = {
   creature: {
     backButton: 'VOLTAR',
     modelComingSoon: 'Modelo 3D em breve!',
+    modelCredit: (credit) => `Modelo 3D: ${credit}`,
   },
   curiosity: {
     pointLabel: (title) => `Curiosidade: ${title}`,
@@ -69,7 +70,7 @@ const ptBR = {
   creatures: {
     smilodon: { name: 'Tigre-dente-de-sabre' },
     doedicurus: { name: 'Tatu antigo' },
-    caiman: { name: 'Jacaré antigo' },
+    purussaurus: { name: 'Purussauro' },
     terrorBird: { name: 'Ave-do-terror' },
     megatherium: { name: 'Preguiça-gigante' },
     titanoboa: { name: 'Titanoboa' },

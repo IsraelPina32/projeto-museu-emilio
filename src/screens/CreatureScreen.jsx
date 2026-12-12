@@ -31,7 +31,7 @@ export default function CreatureScreen() {
   const curiosityOf = (pointId) => {
     const custom = texts.creatures[creature.id].curiosities?.[pointId]
     const title = custom?.title ?? texts.curiosity.titles[pointId]
-    const text = custom?.text ?? texts.curiosity.placeholderText(texts.curiosity.about[pointId])
+    const text = custom?.text ?? texts.curiosity.placeholderText(texts.creatures[creature.id].subject, texts.curiosity.about[pointId])
     return { title, text }
   }
 

@@ -64,16 +64,76 @@ const ptBR = {
       body: 'o corpo',
       tail: 'a cauda',
     },
-    placeholderText: (about) =>
-      `Texto de exemplo: aqui vai uma curiosidade sobre ${about} deste animal, revisada pelo museu.`,
+    // Every curiosity starts with the creature's name (`subject`).
+    placeholderText: (subject, about) =>
+      `${subject}: texto de exemplo sobre ${about}, que o museu ainda vai revisar.`,
   },
+  // `subject` is how a text names the creature (article + name). Scientific
+  // names are Latin, the same in every language.
+  // Head point: size, weight and where fossils were found. Researched from
+  // public sources (Wikipedia, scientific papers, university news) on
+  // 12/12/2026; estimates vary between sources. TO BE REVIEWED BY THE MUSEUM.
   creatures: {
-    smilodon: { name: 'Tigre-dente-de-sabre' },
-    doedicurus: { name: 'Tatu antigo' },
-    purussaurus: { name: 'Purussauro' },
-    terrorBird: { name: 'Ave-do-terror' },
-    megatherium: { name: 'Preguiça-gigante' },
-    titanoboa: { name: 'Titanoboa' },
+    smilodon: {
+      name: 'Tigre-dente-de-sabre',
+      subject: 'O tigre-dente-de-sabre',
+      curiosities: {
+        head: {
+          title: 'Tamanho e fósseis',
+          text: 'O tigre-dente-de-sabre (Smilodon populator) pesava até 400 kg e tinha cerca de 1,2 m de altura. Seus primeiros fósseis foram achados em cavernas de Lagoa Santa (MG).',
+        },
+      },
+    },
+    doedicurus: {
+      name: 'Tatu antigo',
+      subject: 'O tatu antigo',
+      curiosities: {
+        head: {
+          title: 'Tamanho e fósseis',
+          text: 'O tatu antigo (Doedicurus clavicaudatus) tinha cerca de 1,5 m de altura e pesava até 2 toneladas. No Brasil, há fósseis em Santa Vitória do Palmar (RS).',
+        },
+      },
+    },
+    purussaurus: {
+      name: 'Purussauro',
+      subject: 'O purussauro',
+      curiosities: {
+        head: {
+          title: 'Tamanho e fósseis',
+          text: 'O purussauro (Purussaurus brasiliensis) media até 12 m de comprimento e pesava de 5 a 8 toneladas. Há fósseis em Brasileia (AC) e Boca do Acre (AM).',
+        },
+      },
+    },
+    terrorBird: {
+      name: 'Ave-do-terror',
+      subject: 'A ave-do-terror',
+      curiosities: {
+        head: {
+          title: 'Tamanho e fósseis',
+          text: 'A ave-do-terror brasileira (Paraphysornis brasiliensis) tinha cerca de 1,4 m de altura até o quadril e pesava uns 180 kg. Seu esqueleto foi achado em Tremembé (SP).',
+        },
+      },
+    },
+    megatherium: {
+      name: 'Preguiça-gigante',
+      subject: 'A preguiça-gigante',
+      curiosities: {
+        head: {
+          title: 'Tamanho e fósseis',
+          text: 'A preguiça-gigante (Megatherium americanum) media cerca de 6 m de comprimento e pesava até 4 toneladas. No Brasil, há fósseis em Caçapava do Sul (RS).',
+        },
+      },
+    },
+    titanoboa: {
+      name: 'Titanoboa',
+      subject: 'A titanoboa',
+      curiosities: {
+        head: {
+          title: 'Tamanho e fósseis',
+          text: 'A titanoboa (Titanoboa cerrejonensis) media cerca de 13 m de comprimento e pesava mais de 1 tonelada. Seus fósseis só foram achados na Colômbia, não no Brasil.',
+        },
+      },
+    },
   },
 }
 

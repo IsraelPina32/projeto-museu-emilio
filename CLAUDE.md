@@ -48,7 +48,7 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
   - `WoodButton` (INICIAR, SIM), `BackButton` (VOLTAR), `ImageButton` (engrenagem, X), `Modal` (fundo desfocado), `BrandLogo`, `LoadingBar`, `CreatureCard`, `Trophy`, `IdleTimer`, `CreatureModel`, `CuriosityPoint`, `CuriosityCard`.
 - `src/screens/`: `LoadingScreen`, `StartScreen`, `LanguageModal`, `PanelScreen`, `CreatureScreen`, `IdleModal`, `CongratulationsModal`. Cada tela tem seu `.css` com posições copiadas do Figma.
 - `src/assets/images/`: imagens exportadas do Figma, com nomes em inglês.
-- `public/models/`: um `.glb` por criatura (`smilodon`, `doedicurus`, `purussaurus`, `terror_bird`, `megatherium`, `titanoboa`), do Sketchfab menos a preguiça, **comprimidos** com Meshopt + texturas WebP (0,5 a 2,5 MB cada). Os originais ficam fora do git, em `~/projects/models-originals/`. O Purussauro veio sem textura e é **pintado no código** (`modelPaint` em `creatures.js`: verde nas costas, barriga clara). Os antigos `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` corrompidos foram removidos do histórico do git; não tente recuperá-los.
+- `public/models/`: um `.glb` por criatura (`smilodon`, `doedicurus`, `purussaurus`, `terror_bird`, `megatherium`, `titanoboa`), do Sketchfab menos a preguiça, **comprimidos** com Meshopt + texturas WebP (0,5 a 2,5 MB cada). Os originais ficam fora do git, em `~/projects/models-originals/`. O Purussauro veio sem textura e é **pintado no código** (`modelPaint` em `creatures.js` + `src/components/paintModel.js`): verde-oliva com manchas, barriga clara só onde a pele vira para baixo, e as peças soltas do modelo pintadas à parte (olhos vermelhos com pupila em fenda, dentes brancos, língua), com cores tiradas de uma ilustração escolhida pelo dono. Os antigos `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` corrompidos foram removidos do histórico do git; não tente recuperá-los.
 - **Comprimir um modelo novo** (no WSL), guardando o original em `~/projects/models-originals/`:
   ```bash
   npx @gltf-transform/cli@4 optimize ~/projects/models-originals/X.glb public/models/X.glb \
@@ -124,7 +124,7 @@ Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **
 ## Cuidados
 
 - **Peso dos modelos**: sempre comprima antes de colocar em `public/models/` (ver comando acima), pré-carregue com `useGLTF.preload` durante a tela de carregamento e evite carregar todos de uma vez fora dela.
-- **Cada modelo novo** precisa, em `creatures.js`: `modelUrl`; `modelRotation` se vier deitado ou de costas (padrão: cabeça para a esquerda, como a preguiça); `modelPoseTime` se tiver animação (congela numa pose); `modelPaint` (`{ top, belly }`) se vier sem textura; `curiosityPoints` ajustados olhando a tela; e `modelCredit` com autor e licença, mostrado no canto da tela do animal.
+- **Cada modelo novo** precisa, em `creatures.js`: `modelUrl`; `modelRotation` se vier deitado ou de costas (padrão: cabeça para a esquerda, como a preguiça); `modelPoseTime` se tiver animação (congela numa pose); `modelPaint` (`{ top, flank, belly, eye, teeth, tongue }`) se vier sem textura; `modelBrightness` (multiplica as luzes, ex.: 2.2 no tatu) se ficar escuro; `curiosityPoints` ajustados olhando a tela; e `modelCredit` com autor e licença, mostrado no canto da tela do animal.
 - O jogo precisa funcionar **offline no totem**, então não dependa de CDNs nem de recursos externos em tempo de execução.
 - Estado do jogo (desbloqueios, troféu, idioma) num só lugar, que o reset por inatividade consiga zerar de uma vez.
 

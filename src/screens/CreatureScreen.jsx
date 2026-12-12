@@ -88,13 +88,14 @@ export default function CreatureScreen() {
               onPointerLeave={handlePointerUp}
             >
               <Canvas camera={{ position: [0, 0.3, 2.6], fov: 50 }}>
-                <ambientLight intensity={1.5} />
-                <directionalLight position={[8, 2, 7]} />
+                <ambientLight intensity={1.5 * (creature.modelBrightness ?? 1)} />
+                <directionalLight position={[8, 2, 7]} intensity={creature.modelBrightness ?? 1} />
                 <Suspense fallback={null}>
                   <CreatureModel
                     url={creature.modelUrl}
                     rotation={creature.modelRotation}
                     poseTime={creature.modelPoseTime}
+                    paint={creature.modelPaint}
                     rotationRef={rotation}
                     points={points}
                     renderPoint={(point) => (

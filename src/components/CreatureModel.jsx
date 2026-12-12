@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html, useGLTF } from '@react-three/drei'
 import { AnimationMixer, Box3, Vector3 } from 'three'
+import { paintModel } from './paintModel'
 
 // Largest axis of every model, in scene units.
 const MODEL_SIZE = 2
@@ -17,12 +18,14 @@ const START_ROTATION = -0.3
  * `rotation` ([x, y, z] radians) turns a model that was exported lying down
  * or facing away. Models with an animation are frozen at `poseTime` seconds
  * of their first clip, so the points stay on the body (a snake in its
- * rest pose is just a straight line).
+ * rest pose is just a straight line). `paint` colors a model that came
+ * without texture (see paintModel.js).
  */
 export default function CreatureModel({
   url,
   rotation = [0, 0, 0],
   poseTime = null,
+  paint = null,
   rotationRef,
   points = [],
   renderPoint,
@@ -44,6 +47,8 @@ export default function CreatureModel({
     if (spin.current) spin.current.rotation.set(0, 0, 0)
     scene.position.set(0, 0, 0)
     scene.scale.setScalar(1)
+    scene.rotation.set(0, 0, 0)
+    if (paint) paintModel(scene, paint)
     scene.rotation.set(rotationX, rotationY, rotationZ)
 
     // `precise` follows the bones of animated (skinned) models, so the bones
@@ -60,7 +65,7 @@ export default function CreatureModel({
     setHalfSize(size.multiplyScalar(scaleFactor / 2))
 
     return () => mixer?.stopAllAction()
-  }, [scene, animations, poseTime, rotationX, rotationY, rotationZ])
+  }, [scene, animations, poseTime, paint, rotationX, rotationY, rotationZ])
 
   useFrame(() => {
     if (spin.current) spin.current.rotation.y = START_ROTATION + rotationRef.current

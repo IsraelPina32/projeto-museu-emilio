@@ -48,7 +48,7 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
   - `WoodButton` (INICIAR, SIM), `BackButton` (VOLTAR), `ImageButton` (engrenagem, X), `Modal` (fundo desfocado), `BrandLogo`, `LoadingBar`, `CreatureCard`, `Trophy`, `IdleTimer`, `CreatureModel`, `CuriosityPoint`, `CuriosityCard`.
 - `src/screens/`: `LoadingScreen`, `StartScreen`, `LanguageModal`, `PanelScreen`, `CreatureScreen`, `IdleModal`, `CongratulationsModal`. Cada tela tem seu `.css` com posições copiadas do Figma.
 - `src/assets/images/`: imagens exportadas do Figma, com nomes em inglês.
-- `public/models/`: `smilodon.glb`, `terror_bird.glb`, `megatherium.glb` e `titanoboa.glb` (do Sketchfab, menos a preguiça), **comprimidos** com Meshopt + texturas WebP (0,7 a 2,5 MB cada). Os originais ficam fora do git, em `~/projects/models-originals/`. Faltam o tatu antigo (Doedicurus) e o Purussauro. Os antigos `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` corrompidos foram removidos do histórico do git; não tente recuperá-los.
+- `public/models/`: um `.glb` por criatura (`smilodon`, `doedicurus`, `purussaurus`, `terror_bird`, `megatherium`, `titanoboa`), do Sketchfab menos a preguiça, **comprimidos** com Meshopt + texturas WebP (0,5 a 2,5 MB cada). Os originais ficam fora do git, em `~/projects/models-originals/`. O Purussauro veio sem textura e é **pintado no código** (`modelPaint` em `creatures.js`: verde nas costas, barriga clara). Os antigos `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` corrompidos foram removidos do histórico do git; não tente recuperá-los.
 - **Comprimir um modelo novo** (no WSL), guardando o original em `~/projects/models-originals/`:
   ```bash
   npx @gltf-transform/cli@4 optimize ~/projects/models-originals/X.glb public/models/X.glb \
@@ -66,10 +66,10 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
 ### Pendências
 
 - **Textos de curiosidade**: hoje são de exemplo (`curiosity.placeholderText` em `pt-BR.js`). Textos revisados do museu entram em `creatures.<id>.curiosities.<head|body|tail>` com `title` e `text`.
-- **Modelos 3D do tatu antigo e do Purussauro**: o dono escolheu (em 12/12/2026) dois modelos gratuitos do Sketchfab e vai baixá-los para `public/models/`:
-  - Purussauro → **`purussaurus.glb`**: "Purussaurus (need texture)", autor **Wenac**, CC BY — https://sketchfab.com/3d-models/purussaurus-need-texture-73344fc577774be6b8f6ee8d6dcd951c. Vem sem textura (cinza): **pintar no código** de verde-escuro com a barriga mais clara (o dono pode preferir manter cinza). Origem incerta: o mesmo autor fez outra versão a partir do Deinosuchus do jogo ARK.
-  - Tatu antigo → **`doedicurus.glb`**: "Dinoraul's Doedicurus", autor SammyTheCitipati, CC BY — https://sketchfab.com/3d-models/dinorauls-doedicurus-85a2cd9874534d63be6fe6c04ad3df4a. Origem incerta: parece republicação de modelos do artista "Dino Raul" (Raul Lunia).
-  - Por serem de origem incerta, trocar pelos modelos do museu se ele mandar algum. Alternativa segura para o Purussauro: o jacaré-açu escaneado do Museu Darwin, CC0 — https://sketchfab.com/3d-models/black-caiman-fe345a7b30a7452b976fd1f43262dbea.
+- **Modelos de origem incerta** (no jogo desde 12/12/2026, escolhidos pelo dono):
+  - Purussauro (`purussaurus.glb`): "Purussaurus (need texture)", autor **Wenac**, CC BY — https://sketchfab.com/3d-models/purussaurus-need-texture-73344fc577774be6b8f6ee8d6dcd951c. O mesmo autor fez outra versão a partir do Deinosuchus do jogo ARK.
+  - Tatu antigo (`doedicurus.glb`): "Dinoraul's Doedicurus", autor SammyTheCitipati, CC BY — https://sketchfab.com/3d-models/dinorauls-doedicurus-85a2cd9874534d63be6fe6c04ad3df4a. Parece republicação de modelos do artista "Dino Raul" (Raul Lunia).
+  - Trocar pelos modelos do museu se ele mandar algum. Alternativa segura para o Purussauro: o jacaré-açu escaneado do Museu Darwin, CC0 — https://sketchfab.com/3d-models/black-caiman-fe345a7b30a7452b976fd1f43262dbea.
   - Fora isso, não usar modelos tirados de jogos (ARK, Jurassic World, Turok etc.), mesmo com licença "CC BY" no site.
 - **Licença NC**: o tigre (CC BY-NC-SA) e a Titanoboa (CC BY-NC) são "não comercial"; falta o museu confirmar que o uso serve. A ave-do-terror é CC BY (livre com crédito).
 - **Tempos do timer** (30 s / 5 s) a confirmar com o museu (o fluxograma fala em 1 min).
@@ -111,7 +111,7 @@ Selva amazônica escura (fundos verde-escuros com folhagem), placas de **madeira
 
 ### Criaturas previstas no painel
 
-Tigre-dente-de-sabre (Smilodon), tatu antigo (Doedicurus/gliptodonte), Purussauro (*Purussaurus brasiliensis*, jacaré gigante da Amazônia; no código, id `purussaurus`), ave-do-terror, preguiça-gigante (Megatherium) e Titanoboa: 6 no protótipo (o fluxograma mostra 7). Tigre, ave-do-terror, preguiça e Titanoboa já têm modelo 3D; o tatu antigo e o Purussauro estão a caminho (ver "Pendências"). Os textos de curiosidade devem ser revisados pelo museu: não invente fatos científicos, use textos de exemplo marcados como tal.
+Tigre-dente-de-sabre (Smilodon), tatu antigo (Doedicurus/gliptodonte), Purussauro (*Purussaurus brasiliensis*, jacaré gigante da Amazônia; no código, id `purussaurus`), ave-do-terror, preguiça-gigante (Megatherium) e Titanoboa: 6 no protótipo (o fluxograma mostra 7). Todas as 6 já têm modelo 3D (tatu e Purussauro com origem incerta; ver "Pendências"). Os textos de curiosidade devem ser revisados pelo museu: não invente fatos científicos, use textos de exemplo marcados como tal.
 
 Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **INICIAR**; "BEATS game" → **BEASTS**; "ldioma" → **Idioma**.
 
@@ -124,7 +124,7 @@ Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **
 ## Cuidados
 
 - **Peso dos modelos**: sempre comprima antes de colocar em `public/models/` (ver comando acima), pré-carregue com `useGLTF.preload` durante a tela de carregamento e evite carregar todos de uma vez fora dela.
-- **Cada modelo novo** precisa, em `creatures.js`: `modelUrl`; `modelRotation` se vier deitado ou de costas (padrão: cabeça para a esquerda, como a preguiça); `modelPoseTime` se tiver animação (congela numa pose); `curiosityPoints` ajustados olhando a tela; e `modelCredit` com autor e licença, mostrado no canto da tela do animal.
+- **Cada modelo novo** precisa, em `creatures.js`: `modelUrl`; `modelRotation` se vier deitado ou de costas (padrão: cabeça para a esquerda, como a preguiça); `modelPoseTime` se tiver animação (congela numa pose); `modelPaint` (`{ top, belly }`) se vier sem textura; `curiosityPoints` ajustados olhando a tela; e `modelCredit` com autor e licença, mostrado no canto da tela do animal.
 - O jogo precisa funcionar **offline no totem**, então não dependa de CDNs nem de recursos externos em tempo de execução.
 - Estado do jogo (desbloqueios, troféu, idioma) num só lugar, que o reset por inatividade consiga zerar de uma vez.
 

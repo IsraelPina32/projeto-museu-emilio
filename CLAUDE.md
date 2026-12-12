@@ -66,7 +66,11 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
 ### Pendências
 
 - **Textos de curiosidade**: hoje são de exemplo (`curiosity.placeholderText` em `pt-BR.js`). Textos revisados do museu entram em `creatures.<id>.curiosities.<head|body|tail>` com `title` e `text`.
-- **Modelos 3D do tatu antigo e do Purussauro**: sem opção gratuita confiável no Sketchfab; pedir ao museu (escaneamentos de réplicas), comprar ou encomendar. Não usar modelos tirados de jogos (ARK, Jurassic World, Turok etc.), mesmo com licença "CC BY" no site.
+- **Modelos 3D do tatu antigo e do Purussauro**: o dono escolheu (em 12/12/2026) dois modelos gratuitos do Sketchfab e vai baixá-los para `public/models/`:
+  - Purussauro → **`purussaurus.glb`**: "Purussaurus (need texture)", autor **Wenac**, CC BY — https://sketchfab.com/3d-models/purussaurus-need-texture-73344fc577774be6b8f6ee8d6dcd951c. Vem sem textura (cinza): **pintar no código** de verde-escuro com a barriga mais clara (o dono pode preferir manter cinza). Origem incerta: o mesmo autor fez outra versão a partir do Deinosuchus do jogo ARK.
+  - Tatu antigo → **`doedicurus.glb`**: "Dinoraul's Doedicurus", autor SammyTheCitipati, CC BY — https://sketchfab.com/3d-models/dinorauls-doedicurus-85a2cd9874534d63be6fe6c04ad3df4a. Origem incerta: parece republicação de modelos do artista "Dino Raul" (Raul Lunia).
+  - Por serem de origem incerta, trocar pelos modelos do museu se ele mandar algum. Alternativa segura para o Purussauro: o jacaré-açu escaneado do Museu Darwin, CC0 — https://sketchfab.com/3d-models/black-caiman-fe345a7b30a7452b976fd1f43262dbea.
+  - Fora isso, não usar modelos tirados de jogos (ARK, Jurassic World, Turok etc.), mesmo com licença "CC BY" no site.
 - **Licença NC**: o tigre (CC BY-NC-SA) e a Titanoboa (CC BY-NC) são "não comercial"; falta o museu confirmar que o uso serve. A ave-do-terror é CC BY (livre com crédito).
 - **Tempos do timer** (30 s / 5 s) a confirmar com o museu (o fluxograma fala em 1 min).
 - **Modal de inatividade**: montado com a placa do modal de idioma; o Figma tem um componente "Modal" próprio e um "Confirm Button" (SIM) ainda não usados.
@@ -107,7 +111,7 @@ Selva amazônica escura (fundos verde-escuros com folhagem), placas de **madeira
 
 ### Criaturas previstas no painel
 
-Tigre-dente-de-sabre (Smilodon), tatu antigo (Doedicurus/gliptodonte), Purussauro (*Purussaurus brasiliensis*, jacaré gigante da Amazônia; no código, id `purussaurus`), ave-do-terror, preguiça-gigante (Megatherium) e Titanoboa: 6 no protótipo (o fluxograma mostra 7). Por enquanto só a preguiça-gigante tem modelo 3D. Os textos de curiosidade devem ser revisados pelo museu: não invente fatos científicos, use textos de exemplo marcados como tal.
+Tigre-dente-de-sabre (Smilodon), tatu antigo (Doedicurus/gliptodonte), Purussauro (*Purussaurus brasiliensis*, jacaré gigante da Amazônia; no código, id `purussaurus`), ave-do-terror, preguiça-gigante (Megatherium) e Titanoboa: 6 no protótipo (o fluxograma mostra 7). Tigre, ave-do-terror, preguiça e Titanoboa já têm modelo 3D; o tatu antigo e o Purussauro estão a caminho (ver "Pendências"). Os textos de curiosidade devem ser revisados pelo museu: não invente fatos científicos, use textos de exemplo marcados como tal.
 
 Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **INICIAR**; "BEATS game" → **BEASTS**; "ldioma" → **Idioma**.
 

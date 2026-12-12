@@ -70,8 +70,9 @@ const ptBR = {
   },
   // `subject` is how a text names the creature (article + name). Scientific
   // names are Latin, the same in every language.
-  // Head point: size, weight and where fossils were found. Researched from
-  // public sources (Wikipedia, scientific papers, university news) on
+  // Head point: size, weight and where fossils were found. Body point: a
+  // behavior known from fossil studies (hunting, fighting, eating).
+  // Researched from public sources (Wikipedia, scientific papers, university news) on
   // 12/12/2026; estimates vary between sources. TO BE REVIEWED BY THE MUSEUM.
   creatures: {
     smilodon: {
@@ -81,6 +82,10 @@ const ptBR = {
         head: {
           title: 'Tamanho e fósseis',
           text: 'O tigre-dente-de-sabre (Smilodon populator) pesava até 400 kg e tinha cerca de 1,2 m de altura. Seus primeiros fósseis foram achados em cavernas de Lagoa Santa (MG).',
+        },
+        body: {
+          title: 'Como vivia',
+          text: 'O tigre-dente-de-sabre esperava escondido e pulava na presa. Segurava ela com os braços fortes e só então mordia o pescoço com seus dentes longos.',
         },
       },
     },
@@ -92,6 +97,10 @@ const ptBR = {
           title: 'Tamanho e fósseis',
           text: 'O tatu antigo (Doedicurus clavicaudatus) tinha cerca de 1,5 m de altura e pesava até 2 toneladas. No Brasil, há fósseis em Santa Vitória do Palmar (RS).',
         },
+        body: {
+          title: 'Como vivia',
+          text: 'O tatu antigo tinha na cauda uma clava cheia de espinhos. Os cientistas acham que ele a usava para brigar com outros da sua espécie, batendo no casco do rival.',
+        },
       },
     },
     purussaurus: {
@@ -101,6 +110,10 @@ const ptBR = {
         head: {
           title: 'Tamanho e fósseis',
           text: 'O purussauro (Purussaurus brasiliensis) media até 12 m de comprimento e pesava de 5 a 8 toneladas. Há fósseis em Brasileia (AC) e Boca do Acre (AM).',
+        },
+        body: {
+          title: 'Como vivia',
+          text: 'O purussauro era o maior predador dos rios e lagos da Amazônia antiga. Os cientistas calculam que ele precisava comer uns 40 kg de comida por dia!',
         },
       },
     },
@@ -112,6 +125,10 @@ const ptBR = {
           title: 'Tamanho e fósseis',
           text: 'A ave-do-terror brasileira (Paraphysornis brasiliensis) tinha cerca de 1,4 m de altura até o quadril e pesava uns 180 kg. Seu esqueleto foi achado em Tremembé (SP).',
         },
+        body: {
+          title: 'Como vivia',
+          text: 'A ave-do-terror não voava. Como era pesada, ela provavelmente ficava escondida e atacava de surpresa, usando seu bico grande e curvo.',
+        },
       },
     },
     megatherium: {
@@ -122,6 +139,10 @@ const ptBR = {
           title: 'Tamanho e fósseis',
           text: 'A preguiça-gigante (Megatherium americanum) media cerca de 6 m de comprimento e pesava até 4 toneladas. No Brasil, há fósseis em Caçapava do Sul (RS).',
         },
+        body: {
+          title: 'Como vivia',
+          text: 'A preguiça-gigante vivia no chão, não nas árvores. Ela se apoiava na cauda e nas patas de trás para ficar em pé e puxar galhos altos com as garras.',
+        },
       },
     },
     titanoboa: {
@@ -131,6 +152,10 @@ const ptBR = {
         head: {
           title: 'Tamanho e fósseis',
           text: 'A titanoboa (Titanoboa cerrejonensis) media cerca de 13 m de comprimento e pesava mais de 1 tonelada. Seus fósseis só foram achados na Colômbia, não no Brasil.',
+        },
+        body: {
+          title: 'Como vivia',
+          text: 'A titanoboa era enorme, mas comia principalmente peixes! Vivia em rios de um lugar muito quente, porque, como toda cobra, precisava do calor do ambiente.',
         },
       },
     },

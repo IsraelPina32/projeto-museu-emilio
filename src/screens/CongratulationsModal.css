@@ -63,6 +63,10 @@
   filter: drop-shadow(0 2px 0 var(--color-wine));
 }
 
+.congratulations-modal__title--long {
+  font-size: 42px;
+}
+
 .congratulations-modal__message {
   left: 60px;
   top: 186px;

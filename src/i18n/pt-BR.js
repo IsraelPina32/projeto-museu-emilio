@@ -71,7 +71,8 @@ const ptBR = {
   // `subject` is how a text names the creature (article + name). Scientific
   // names are Latin, the same in every language.
   // Head point: size, weight and where fossils were found. Body point: a
-  // behavior known from fossil studies (hunting, fighting, eating).
+  // behavior known from fossil studies (hunting, fighting, eating). Tail
+  // point: a research finding, by Brazilian researchers when one exists.
   // Researched from public sources (Wikipedia, scientific papers, university news) on
   // 12/12/2026; estimates vary between sources. TO BE REVIEWED BY THE MUSEUM.
   creatures: {
@@ -87,6 +88,10 @@ const ptBR = {
           title: 'Como vivia',
           text: 'O tigre-dente-de-sabre esperava escondido e pulava na presa. Segurava ela com os braços fortes e só então mordia o pescoço com seus dentes longos.',
         },
+        tail: {
+          title: 'Descoberta recente',
+          text: 'O tigre-dente-de-sabre também viveu no Espírito Santo! Em 2024, pesquisadores da UFES e da UFBA acharam seus fósseis numa caverna de Castelo (ES), com cerca de 34 mil anos.',
+        },
       },
     },
     doedicurus: {
@@ -100,6 +105,10 @@ const ptBR = {
         body: {
           title: 'Como vivia',
           text: 'O tatu antigo tinha na cauda uma clava cheia de espinhos. Os cientistas acham que ele a usava para brigar com outros da sua espécie, batendo no casco do rival.',
+        },
+        tail: {
+          title: 'Descoberta recente',
+          text: 'O tatu antigo era um gliptodonte. Em 2026, cientistas da UFPE acharam uma nova espécie dessa família num crânio guardado desde o século 19, vindo de Lagoa Santa (MG).',
         },
       },
     },
@@ -115,6 +124,10 @@ const ptBR = {
           title: 'Como vivia',
           text: 'O purussauro era o maior predador dos rios e lagos da Amazônia antiga. Os cientistas calculam que ele precisava comer uns 40 kg de comida por dia!',
         },
+        tail: {
+          title: 'Descoberta recente',
+          text: 'O purussauro tinha uma das mordidas mais fortes de todos os tempos: cerca de 7 toneladas de força! O cálculo foi feito por pesquisadores brasileiros.',
+        },
       },
     },
     terrorBird: {
@@ -128,6 +141,10 @@ const ptBR = {
         body: {
           title: 'Como vivia',
           text: 'A ave-do-terror não voava. Como era pesada, ela provavelmente ficava escondida e atacava de surpresa, usando seu bico grande e curvo.',
+        },
+        tail: {
+          title: 'Descoberta recente',
+          text: 'A ave-do-terror pode ter vivido até bem pouco tempo atrás. O pesquisador brasileiro Herculano Alvarenga achou um osso que mostra que ela sumiu só no fim da Era do Gelo.',
         },
       },
     },
@@ -143,6 +160,10 @@ const ptBR = {
           title: 'Como vivia',
           text: 'A preguiça-gigante vivia no chão, não nas árvores. Ela se apoiava na cauda e nas patas de trás para ficar em pé e puxar galhos altos com as garras.',
         },
+        tail: {
+          title: 'Descoberta recente',
+          text: 'A preguiça-gigante conviveu com os primeiros humanos do Brasil! Em Mato Grosso, cientistas acharam pingentes feitos com ossos de preguiça, de uns 25 mil anos.',
+        },
       },
     },
     titanoboa: {
@@ -156,6 +177,10 @@ const ptBR = {
         body: {
           title: 'Como vivia',
           text: 'A titanoboa era enorme, mas comia principalmente peixes! Vivia em rios de um lugar muito quente, porque, como toda cobra, precisava do calor do ambiente.',
+        },
+        tail: {
+          title: 'Descoberta recente',
+          text: 'A titanoboa não estava sozinha: em 2024, cientistas descobriram que outra cobra grande, de uns 8 metros, vivia nos mesmos rios que ela.',
         },
       },
     },

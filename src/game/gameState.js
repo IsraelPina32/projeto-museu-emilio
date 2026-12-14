@@ -8,7 +8,8 @@ export const SCREENS = {
   CREATURE: 'creature',
 }
 
-// The whole game state lives here, so the idle reset can clear it at once.
+// The whole game state lives here, so the idle reset can clear it at once
+// (all but the language).
 export const initialState = {
   screen: SCREENS.LOADING,
   language: DEFAULT_LANGUAGE,
@@ -44,7 +45,8 @@ export function gameReducer(state, action) {
       return { ...state, justRevealedId: null }
     case 'reset':
       // Assets are already loaded, so a reset goes back to the start screen.
-      return { ...initialState, screen: SCREENS.START }
+      // The chosen language stays: the totem keeps the language it was set to.
+      return { ...initialState, screen: SCREENS.START, language: state.language }
     default:
       throw new Error(`Unknown game action: ${action.type}`)
   }

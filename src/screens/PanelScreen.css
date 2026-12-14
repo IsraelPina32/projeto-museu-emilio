@@ -36,11 +36,31 @@
   pointer-events: none;
 }
 
-.panel-screen__title img {
+.panel-screen__title img,
+.panel-screen__title-text {
   width: 100%;
   height: auto;
   transform: translateY(17px) rotate(-2.39deg);
   filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.25));
+}
+
+/* Title written over the blank sign, styled like the painted one. */
+.panel-screen__title-text {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffd36b;
+  -webkit-text-stroke: 8px var(--color-wine);
+  paint-order: stroke fill;
+  filter: none;
 }
 
 /*

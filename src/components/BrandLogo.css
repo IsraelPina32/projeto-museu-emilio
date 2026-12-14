@@ -27,3 +27,18 @@
   width: 100%;
   height: auto;
 }
+
+/* Live subtitle for languages without artwork: white with a dark outline. */
+.brand-logo__subtitle--text {
+  left: 4%;
+  right: 4%;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-stroke: 7px #1e1e1e;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35));
+}

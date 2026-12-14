@@ -6,13 +6,14 @@ import Stage from '../components/Stage.jsx'
 import Trophy from '../components/Trophy.jsx'
 import { CREATURES, getCreatureStatus } from '../game/creatures.js'
 import { allCreaturesSeen } from '../game/gameState.js'
-import { useGame, useTexts } from '../game/useGame.js'
+import { useGame, useLanguage } from '../game/useGame.js'
 import CongratulationsModal from './CongratulationsModal.jsx'
 import LanguageModal from './LanguageModal.jsx'
 import gearButton from '../assets/images/gear-button.png'
 import jungleBackgroundNoLeaves from '../assets/images/jungle-background-no-leaves.png'
 import panelFrame from '../assets/images/panel-frame.png'
 import panelTitleSign from '../assets/images/panel-title-sign.png'
+import panelTitleSignBlank from '../assets/images/panel-title-sign-blank.png'
 import './PanelScreen.css'
 
 // Panel position on the stage and card positions inside the panel (Figma px).
@@ -34,7 +35,8 @@ function getCardPosition(index) {
 // Figma: "Tela secundária - display creatures" (normal and highlight modes).
 export default function PanelScreen() {
   const { state, openCreature, clearJustRevealed, reset } = useGame()
-  const texts = useTexts()
+  const language = useLanguage()
+  const { texts } = language
   const [languageModalOpen, setLanguageModalOpen] = useState(false)
   const [congratulationsOpen, setCongratulationsOpen] = useState(false)
   const won = allCreaturesSeen(state)
@@ -68,8 +70,16 @@ export default function PanelScreen() {
       <div className="panel-screen__panel">
         <img className="panel-screen__frame" src={panelFrame} alt="" />
         <h1 className="panel-screen__title">
-          {/* The title is artwork for now; it becomes text when more languages arrive. */}
-          <img src={panelTitleSign} alt={texts.panel.title} />
+          {/* The sign artwork has the Portuguese title painted on; other
+              languages write theirs over a blank copy of the sign. */}
+          {language.artText ? (
+            <img src={panelTitleSign} alt={texts.panel.title} />
+          ) : (
+            <>
+              <img src={panelTitleSignBlank} alt="" />
+              <span className="panel-screen__title-text">{texts.panel.title}</span>
+            </>
+          )}
         </h1>
 
         {CREATURES.map((creature, index) => {

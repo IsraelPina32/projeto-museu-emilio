@@ -33,6 +33,15 @@ function getCardPosition(index) {
 }
 
 // Figma: "Tela secundária - display creatures" (normal and highlight modes).
+// Font size (Figma px) that keeps a sign title inside the wood: the font
+// shrinks as the title grows (about half a font size per letter).
+const SIGN_TITLE_MAX_FONT_SIZE = 50
+const SIGN_TITLE_WIDTH = 720
+
+function getSignFontSize(title) {
+  return Math.min(SIGN_TITLE_MAX_FONT_SIZE, SIGN_TITLE_WIDTH / (0.51 * title.length))
+}
+
 export default function PanelScreen() {
   const { state, openCreature, clearJustRevealed, reset } = useGame()
   const language = useLanguage()
@@ -77,7 +86,12 @@ export default function PanelScreen() {
           ) : (
             <>
               <img src={panelTitleSignBlank} alt="" />
-              <span className="panel-screen__title-text">{texts.panel.title}</span>
+              <span
+                className="panel-screen__title-text"
+                style={{ fontSize: getSignFontSize(texts.panel.title) }}
+              >
+                {texts.panel.title}
+              </span>
             </>
           )}
         </h1>

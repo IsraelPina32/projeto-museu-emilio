@@ -6,8 +6,9 @@ import goldButton from '../assets/images/gold-button.png'
 import trophyLarge from '../assets/images/trophy-large.png'
 import './CongratulationsModal.css'
 
-// Titles longer than "PARABÉNS!" fit the board only with a smaller font.
-const LONG_TITLE_LENGTH = 10
+// Titles longer than this (e.g. "CONGRATULATIONS!") fit the board only with a
+// smaller font; "PARABÉNS!" and "¡FELICIDADES!" keep the Figma size.
+const LONG_TITLE_LENGTH = 13
 
 // Figma: "Congratulations Card" next to the big trophy, shown when every
 // creature was seen. COLETAR ends the game, so the next child starts fresh.

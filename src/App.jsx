@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { SCREENS } from './game/gameState.js'
 import IdleTimerProvider from './game/IdleTimerProvider.jsx'
 import { useGame } from './game/useGame.js'
@@ -19,6 +20,11 @@ const IDLE_RESET_SCREENS = [SCREENS.PANEL, SCREENS.CREATURE]
 export default function App() {
   const { state } = useGame()
   const Screen = SCREEN_COMPONENTS[state.screen]
+
+  // Keeps the page language in step with the chosen one (screen readers, fonts).
+  useEffect(() => {
+    document.documentElement.lang = state.language
+  }, [state.language])
 
   return (
     <IdleTimerProvider active={IDLE_RESET_SCREENS.includes(state.screen)}>

@@ -8,7 +8,12 @@ export function useGame() {
   return game
 }
 
+// The current language entry from LANGUAGES.
+export function useLanguage() {
+  return getLanguage(useGame().state.language)
+}
+
 // Texts of the current language, e.g. `useTexts().start.startButton`.
 export function useTexts() {
-  return getLanguage(useGame().state.language).texts
+  return useLanguage().texts
 }

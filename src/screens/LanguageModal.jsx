@@ -49,8 +49,9 @@ export default function LanguageModal({ onClose }) {
 
       {listOpen && (
         <ul id={listId} role="listbox" aria-labelledby={titleId} className="language-modal__list">
-          {LANGUAGES.map((language) => (
-            <li key={language.code} role="option" aria-selected={language.code === current.code}>
+          {/* As in Figma, the list shows only the other languages. */}
+          {LANGUAGES.filter((language) => language.code !== current.code).map((language) => (
+            <li key={language.code} role="option" aria-selected={false}>
               <button
                 type="button"
                 className="language-modal__option"

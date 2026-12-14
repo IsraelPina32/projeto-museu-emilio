@@ -1,7 +1,9 @@
 import ptBR from './pt-BR.js'
 import en from './en.js'
+import es from './es.js'
 import flagBrazil from '../assets/images/flag-brazil.png'
 import flagUk from '../assets/images/flag-uk.svg'
+import flagSpain from '../assets/images/flag-spain.svg'
 
 // Languages offered in the language modal. `label` is shown in the
 // language's own name, so it is not translated. `artText` marks the language
@@ -10,6 +12,7 @@ import flagUk from '../assets/images/flag-uk.svg'
 export const LANGUAGES = [
   { code: 'pt-BR', label: 'Português', flag: flagBrazil, texts: ptBR, artText: true },
   { code: 'en', label: 'English', flag: flagUk, texts: en },
+  { code: 'es', label: 'Español', flag: flagSpain, texts: es },
 ]
 
 export const DEFAULT_LANGUAGE = 'pt-BR'

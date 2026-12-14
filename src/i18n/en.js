@@ -124,7 +124,7 @@ const en = {
       curiosities: {
         head: {
           title: 'Size and fossils',
-          text: 'The Brazilian terror bird (Paraphysornis brasiliensis) was about 1.4 m tall at the hip and weighed around 180 kg. Its skeleton was found in Tremembé (SP).',
+          text: 'The Brazilian terror bird (Paraphysornis brasiliensis) stood 1.4 m tall at the hip and weighed about 180 kg. Its skeleton was found in Tremembé (SP).',
         },
         body: {
           title: 'How it lived',

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+  <!-- Flag of Spain (without the coat of arms, as in the Figma), cropped to a circle. -->
+  <defs>
+    <clipPath id="round"><circle cx="15" cy="15" r="15" /></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="30" height="30" fill="#AA151B" />
+    <rect y="7.5" width="30" height="15" fill="#F1BF00" />
+  </g>
+</svg>

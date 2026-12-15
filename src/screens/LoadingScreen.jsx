@@ -51,12 +51,16 @@ export default function LoadingScreen() {
   // except on the gear and inside the language modal.
   useEffect(() => {
     if (gate !== 'waiting') return
+    // The event path is fixed when the tap happens, so it still names the
+    // modal even if the tap removed what was tapped (e.g. the language list).
     const start = (event) => {
-      if (event.target.closest?.('.modal-backdrop, .loading-screen__settings')) return
-      setGate('started')
+      const inside = event
+        .composedPath()
+        .some((element) => element.classList?.contains('modal-backdrop') || element.classList?.contains('loading-screen__settings'))
+      if (!inside) setGate('started')
     }
-    window.addEventListener('click', start)
-    return () => window.removeEventListener('click', start)
+    window.addEventListener('click', start, true)
+    return () => window.removeEventListener('click', start, true)
   }, [gate])
 
   useEffect(() => {

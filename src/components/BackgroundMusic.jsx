@@ -66,15 +66,18 @@ export default function BackgroundMusic({ screen, on }) {
     else startTrack()
   }, [track, on])
 
-  // Unblocks the music on a touch if the browser refused to start it.
+  // Unblocks the music on the first touch if the browser refused to start it.
+  // Browsers only allow sound after these events: on touch screens a
+  // `pointerdown` does not count, the touch has to end (`pointerup`/`click`).
   useEffect(() => {
     const resume = () => {
       const player = audio.current
       if (onRef.current && player?.getAttribute('src') && player.paused) player.play().catch(() => {})
     }
-    window.addEventListener('pointerdown', resume)
+    const events = ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown']
+    events.forEach((name) => window.addEventListener(name, resume, true))
     return () => {
-      window.removeEventListener('pointerdown', resume)
+      events.forEach((name) => window.removeEventListener(name, resume, true))
       clearInterval(fade.current)
       audio.current?.pause()
     }

@@ -45,6 +45,14 @@ const en = {
     backButton: 'BACK',
     modelComingSoon: '3D model coming soon!',
     modelCredit: (credit) => `3D model: ${credit}`,
+    // Shown when BACK is tapped before enough curiosity points were opened.
+    backLocked: {
+      title: 'Hey, explorer!',
+      text: (missing) =>
+        missing === 1
+          ? 'Just 1 more gray dot! Tap it to discover another secret of this beast and keep going to the trophy.'
+          : `You haven't tapped the gray dots yet! Tap ${missing} of them to discover this beast's secrets and keep going to the trophy.`,
+    },
   },
   curiosity: {
     pointLabel: (title) => `Fun fact: ${title}`,

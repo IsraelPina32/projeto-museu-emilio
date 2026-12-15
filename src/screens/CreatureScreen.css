@@ -46,6 +46,34 @@
   top: 40px;
 }
 
+/* BACK shakes "no" while the curiosity points are still unread. */
+.creature-screen__back--locked {
+  animation: creature-screen-back-no 400ms ease-in-out;
+}
+
+@keyframes creature-screen-back-no {
+  20%,
+  60% {
+    transform: translateX(-10px) rotate(-2deg);
+  }
+  40%,
+  80% {
+    transform: translateX(10px) rotate(2deg);
+  }
+}
+
+/* "Touch the points first" notice, top-left (BACK is top-right). */
+.creature-screen__notice {
+  left: 32px;
+  top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creature-screen__back--locked {
+    animation: none;
+  }
+}
+
 /* Figma: Curiosity Card at 743,309. */
 .creature-screen__card {
   left: 743px;

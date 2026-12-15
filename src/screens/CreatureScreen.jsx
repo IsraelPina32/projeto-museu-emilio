@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import BackButton from '../components/BackButton.jsx'
@@ -6,6 +6,8 @@ import CreatureModel from '../components/CreatureModel.jsx'
 import CuriosityCard from '../components/CuriosityCard.jsx'
 import CuriosityPoint from '../components/CuriosityPoint.jsx'
 import Stage from '../components/Stage.jsx'
+import WoodNotice from '../components/WoodNotice.jsx'
+import { BACK_NOTICE_MS, MIN_POINTS_TO_LEAVE } from '../game/config.js'
 import { getCreature, getCuriosityPoints } from '../game/creatures.js'
 import { SCREENS } from '../game/gameState.js'
 import { useGame, useTexts } from '../game/useGame.js'
@@ -25,6 +27,8 @@ export default function CreatureScreen() {
   const points = creature ? getCuriosityPoints(creature) : []
   const [openPointId, setOpenPointId] = useState(null)
   const [seenPointIds, setSeenPointIds] = useState([])
+  // Counts taps on a locked BACK (0 = notice hidden); a new value replays it.
+  const [backNotice, setBackNotice] = useState(0)
   const rotation = useRef(0)
   const drag = useRef({ pointers: new Set(), lastX: 0, moved: 0 })
 
@@ -70,6 +74,21 @@ export default function CreatureScreen() {
   }
 
   const openCuriosity = openPointId && curiosityOf(openPointId)
+
+  // BACK works only after the child opened a few curiosity points.
+  const pointsMissing = Math.max(0, Math.min(MIN_POINTS_TO_LEAVE, points.length) - seenPointIds.length)
+  const showBackNotice = backNotice > 0 && pointsMissing > 0
+
+  const handleBack = () => {
+    if (pointsMissing === 0) goTo(SCREENS.PANEL)
+    else setBackNotice((count) => count + 1)
+  }
+
+  useEffect(() => {
+    if (backNotice === 0) return
+    const timer = setTimeout(() => setBackNotice(0), BACK_NOTICE_MS)
+    return () => clearTimeout(timer)
+  }, [backNotice])
 
   return (
     <Stage
@@ -124,10 +143,21 @@ export default function CreatureScreen() {
       )}
 
       <BackButton
-        className="creature-screen__back"
+        key={`back-${backNotice}`}
+        className={`creature-screen__back ${showBackNotice ? 'creature-screen__back--locked' : ''}`}
         label={texts.creature.backButton}
-        onPress={() => goTo(SCREENS.PANEL)}
+        onPress={handleBack}
       />
+
+      {/* Opposite corner from BACK, so it does not cover the button. */}
+      {showBackNotice && (
+        <WoodNotice
+          key={backNotice}
+          className="creature-screen__notice"
+          title={texts.creature.backLocked.title}
+          text={texts.creature.backLocked.text(pointsMissing)}
+        />
+      )}
 
       {openCuriosity && (
         <CuriosityCard

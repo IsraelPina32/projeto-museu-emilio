@@ -45,6 +45,14 @@ const es = {
     backButton: 'VOLVER',
     modelComingSoon: '¡Modelo 3D muy pronto!',
     modelCredit: (credit) => `Modelo 3D: ${credit}`,
+    // Shown when BACK is tapped before enough curiosity points were opened.
+    backLocked: {
+      title: '¡Oye, curioso!',
+      text: (missing) =>
+        missing === 1
+          ? '¡Solo falta 1 bolita gris! Tócala para descubrir otro secreto de esta fiera y seguir hacia el trofeo.'
+          : `¡Todavía no tocaste las bolitas grises! Toca ${missing} de ellas para descubrir los secretos de esta fiera y seguir hacia el trofeo.`,
+    },
   },
   curiosity: {
     pointLabel: (title) => `Curiosidad: ${title}`,

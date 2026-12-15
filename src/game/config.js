@@ -6,3 +6,9 @@ export const IDLE_TIMEOUT_MS = 30_000
 
 // Seconds the question stays on screen before the game resets.
 export const IDLE_COUNTDOWN_SECONDS = 5
+
+// Curiosity points a child must open before BACK leaves a creature.
+export const MIN_POINTS_TO_LEAVE = 2
+
+// How long the "touch the points first" notice stays on screen.
+export const BACK_NOTICE_MS = 6000

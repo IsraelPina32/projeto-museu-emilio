@@ -47,6 +47,14 @@ const ptBR = {
     backButton: 'VOLTAR',
     modelComingSoon: 'Modelo 3D em breve!',
     modelCredit: (credit) => `Modelo 3D: ${credit}`,
+    // Shown when BACK is tapped before enough curiosity points were opened.
+    backLocked: {
+      title: 'Ei, curioso!',
+      text: (missing) =>
+        missing === 1
+          ? 'Falta só 1 bolinha cinza! Toque nela para descobrir mais um segredo desta fera e seguir rumo ao troféu.'
+          : `Você ainda não tocou nas bolinhas cinza! Toque em ${missing} delas para descobrir os segredos desta fera e seguir rumo ao troféu.`,
+    },
   },
   curiosity: {
     pointLabel: (title) => `Curiosidade: ${title}`,

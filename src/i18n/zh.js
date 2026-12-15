@@ -46,6 +46,14 @@ const zh = {
     backButton: '返回',
     modelComingSoon: '3D模型即将推出！',
     modelCredit: (credit) => `3D模型：${credit}`,
+    // Shown when BACK is tapped before enough curiosity points were opened.
+    backLocked: {
+      title: '嘿，小探险家！',
+      text: (missing) =>
+        missing === 1
+          ? '只差1个灰色小圆点啦！点一点它，发现这只猛兽的另一个秘密，继续向奖杯前进吧。'
+          : `你还没有点灰色小圆点哦！点${missing}个小圆点，发现这只猛兽的秘密，继续向奖杯前进吧。`,
+    },
   },
   curiosity: {
     pointLabel: (title) => `小知识：${title}`,

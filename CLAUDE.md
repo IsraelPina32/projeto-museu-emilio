@@ -40,12 +40,12 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
   - `GameProvider.jsx`, `GameContext.js`, `useGame.js` (`useGame()` e `useTexts()`, que dá os textos do idioma atual).
   - `creatures.js`: as 6 criaturas na ordem do painel (= ordem de desbloqueio), com silhueta, arte revelada (`revealed-*.png`, carregadas por `import.meta.glob`), `modelUrl` e `curiosityPoints`. `getCreatureStatus(index, seenCount)` dá `seen`/`available`/`locked`.
   - `preloadList.js` + `useAssetPreloader.js`: tudo o que a tela de carregamento baixa (imagens via `ImageLoader`, modelos via `useGLTF.preload`; progresso por `useProgress`).
-  - `config.js`: tempos do timer de inatividade (`IDLE_TIMEOUT_MS` = 30 s, `IDLE_COUNTDOWN_SECONDS` = 5).
+  - `config.js`: tempos do timer de inatividade (`IDLE_TIMEOUT_MS` = 30 s, `IDLE_COUNTDOWN_SECONDS` = 5) e regra do VOLTAR (`MIN_POINTS_TO_LEAVE` = 2, `BACK_NOTICE_MS` = 6 s).
   - `IdleTimerProvider.jsx` + `IdleTimerContext.js`: espera sem toque (`pointerdown`/`wheel`/`keydown`), mostra o modal e chama `reset` se ninguém responder.
 - `src/i18n/`: `pt-BR.js`, `en.js`, `es.js` e `zh.js` (mandarim, chinês simplificado; todos os textos da tela, inclusive funções como `countdown(s)`; **as chaves precisam ser as mesmas em todos**) e `languages.js` (lista de idiomas com bandeira; `artText: true` marca o idioma dos textos pintados nas imagens). `useLanguage()` dá o idioma atual. Um idioma novo precisa do arquivo de textos, da bandeira redonda em `src/assets/images/` e de uma linha em `LANGUAGES`. O idioma escolhido **continua** depois do reset (inatividade ou COLETAR).
 - `src/components/`: peças reutilizáveis.
   - `Stage.jsx` + `useStageScale.js`: cada tela é desenhada em **pixels do Figma (1280×832)** e escalada para caber. `background` cobre a tela toda; `overlay` é para modais. A escala fica na variável CSS `--stage-scale`. O `.stage` não recebe toques (só os filhos), para não bloquear a cena 3D.
-  - `WoodButton` (INICIAR, SIM), `BackButton` (VOLTAR), `ImageButton` (engrenagem, X), `Modal` (fundo desfocado), `BrandLogo`, `LoadingBar`, `CreatureCard`, `Trophy`, `IdleTimer`, `CreatureModel`, `CuriosityPoint`, `CuriosityCard`.
+  - `WoodButton` (INICIAR, SIM), `BackButton` (VOLTAR), `WoodNotice` (aviso de madeira), `ImageButton` (engrenagem, X), `Modal` (fundo desfocado), `BrandLogo`, `LoadingBar`, `CreatureCard`, `Trophy`, `IdleTimer`, `CreatureModel`, `CuriosityPoint`, `CuriosityCard`.
 - `src/screens/`: `LoadingScreen`, `StartScreen`, `LanguageModal`, `PanelScreen`, `CreatureScreen`, `IdleModal`, `CongratulationsModal`. Cada tela tem seu `.css` com posições copiadas do Figma.
 - `src/assets/images/`: imagens exportadas do Figma, com nomes em inglês.
 - `public/models/`: um `.glb` por criatura (`smilodon`, `doedicurus`, `purussaurus`, `terror_bird`, `megatherium`, `titanoboa`), do Sketchfab menos a preguiça, **comprimidos** com Meshopt + texturas WebP (0,5 a 2,5 MB cada). Os originais ficam fora do git, em `~/projects/models-originals/`. O Purussauro veio sem textura e é **pintado no código** (`modelPaint` em `creatures.js` + `src/components/paintModel.js`): verde-oliva com manchas, barriga clara só onde a pele vira para baixo, e as peças soltas do modelo pintadas à parte (olhos vermelhos com pupila em fenda, dentes brancos, língua), com cores tiradas de uma ilustração escolhida pelo dono. Os antigos `smilodon.glb`, `doedicurus.glb` e `terror_bird.glb` corrompidos foram removidos do histórico do git; não tente recuperá-los.
@@ -62,6 +62,7 @@ Fluxo completo: **carregamento → tela inicial (+ modal de idioma) → painel d
 - **Painel**: card bloqueado treme ao toque; o próximo card disponível pulsa e fica em "modo destaque" (resto da tela escurecido). Ao voltar de uma criatura vista pela 1ª vez, a silhueta vira a arte colorida com animação. Troféu acende (dourado, feito em CSS) quando todas forem vistas.
 - **Parabéns**: quando a última criatura termina de revelar, o painel espera 1,2 s (`CONGRATULATIONS_DELAY_MS`) e abre o modal com o troféu grande. Tocar fora não fecha; **COLETAR** chama `reset` (zera o progresso e volta à tela inicial para a próxima criança).
 - **Tela do animal**: arrastar em qualquer lugar gira o modelo; pinça/roda dá zoom (`OrbitControls`). Três pontos de curiosidade (`head`, `body`, `tail`) ficam presos ao modelo via `<Html>` do drei; a posição é `at: [x, y, z]` em fração do meio-tamanho do modelo (-1 a 1), ajustada por criatura em `creatures.js`. Ponto cinza pulsando = não lido; verde = lido. O card digita o texto letra a letra (tocar mostra tudo), a seta vai para o próximo ponto, tocar no fundo fecha. Criaturas sem modelo mostram "Modelo 3D em breve!".
+  - **VOLTAR travado**: só leva ao painel depois que a criança abriu 2 bolinhas nesta visita (`MIN_POINTS_TO_LEAVE` em `config.js`; as bolinhas voltam a ficar cinza a cada visita). Antes disso o botão balança e aparece no canto superior esquerdo o aviso "Ei, curioso!" (`WoodNotice`, na madeira do card de curiosidade, textos em `creature.backLocked`), que diz quantas faltam, deixa os toques passarem e some em 6 s (`BACK_NOTICE_MS`) ou quando as bolinhas forem lidas.
 
 ### Pendências
 
@@ -119,6 +120,7 @@ Erros de digitação no Figma, que não devem ir para o código: "INCIAR" → **
 ## Testar no navegador
 
 - Suba o servidor no WSL (`npm run dev`) e abra http://localhost:5173. Se a porta 5173 já estiver em uso, há um servidor antigo rodando: use-o (ele recarrega o código sozinho) ou pare com `pkill -f vite`.
+- Para sair da tela do animal num teste, abra 2 bolinhas antes de clicar em VOLTAR.
 - Cliques feitos por script (`element.click()`) **não** contam como toque para o timer de inatividade; testes longos por script fazem o modal "Ei, tem alguém aí?" aparecer.
 - Com o painel do navegador oculto, as capturas de tela saem desatualizadas e os timers da página ficam lentos.
 

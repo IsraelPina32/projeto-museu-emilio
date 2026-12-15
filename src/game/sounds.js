@@ -5,6 +5,10 @@ export const SOUNDS = {
   // (https://opengameart.org/content/100-cc0-metal-and-wood-sfx), trimmed to
   // 0.62 s; the full pack is kept outside git.
   locked: '/audio/sfx-locked.ogg',
+  // "Win Jingle" (winfretless.ogg) by Fupi, CC0
+  // (https://opengameart.org/content/win-jingle), trailing silence cut to
+  // 2.3 s; played when the congratulations modal opens.
+  victory: '/audio/sfx-victory.ogg',
 }
 
 // Effects volume (0 to 1): heard over the music (MUSIC_VOLUME) without startling.

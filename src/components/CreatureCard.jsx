@@ -30,7 +30,10 @@ export default function CreatureCard({
     if (locked) {
       setShaking(true)
       playSound('locked')
-    } else onPress()
+    } else {
+      playSound('click')
+      onPress()
+    }
   }
 
   const handleAnimationEnd = (event) => {

@@ -9,6 +9,10 @@ export const SOUNDS = {
   // (https://opengameart.org/content/win-jingle), trailing silence cut to
   // 2.3 s; played when the congratulations modal opens.
   victory: '/audio/sfx-victory.ogg',
+  // "pop5.wav" from "Pop sounds" by EZduzziteh, CC0
+  // (https://opengameart.org/content/pop-sounds-0), made louder; every
+  // button tap except the curiosity points and locked creature cards.
+  click: '/audio/sfx-click.ogg',
 }
 
 // Effects volume (0 to 1): heard over the music (MUSIC_VOLUME) without startling.
@@ -35,4 +39,12 @@ export function playSound(name) {
   const sound = getSound(name).cloneNode()
   sound.volume = SOUND_VOLUME
   sound.play().catch(() => {})
+}
+
+/** Wraps a button's action so the tap also plays the "pop" (see `click`). */
+export function withClick(action) {
+  return (...args) => {
+    playSound('click')
+    action?.(...args)
+  }
 }

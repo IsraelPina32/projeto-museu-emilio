@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import cardImage from '../assets/images/curiosity-card.png'
 import nextImage from '../assets/images/curiosity-next.png'
 import './CuriosityCard.css'
+import { withClick } from '../game/sounds.js'
 
 // Milliseconds per letter of the typewriter effect.
 const TYPE_SPEED_MS = 35
@@ -35,7 +36,7 @@ export default function CuriosityCard({ title, text, nextLabel, onNext, classNam
           </span>
         </p>
       </div>
-      <button type="button" className="curiosity-card__next" aria-label={nextLabel} onClick={onNext}>
+      <button type="button" className="curiosity-card__next" aria-label={nextLabel} onClick={withClick(onNext)}>
         <img src={nextImage} alt="" />
       </button>
     </div>

@@ -1,5 +1,6 @@
 import buttonImage from '../assets/images/round-button-blank.png'
 import './MusicButton.css'
+import { withClick } from '../game/sounds.js'
 
 /**
  * Round wooden button (same art as the gear) with a music note; the note is
@@ -10,7 +11,7 @@ export default function MusicButton({ on, label, onPress, className = '' }) {
     <button
       type="button"
       className={`music-button ${on ? '' : 'music-button--off'} ${className}`}
-      onClick={onPress}
+      onClick={withClick(onPress)}
       aria-label={label}
       aria-pressed={!on}
     >

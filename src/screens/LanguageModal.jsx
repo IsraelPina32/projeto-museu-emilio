@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import ImageButton from '../components/ImageButton.jsx'
 import Modal from '../components/Modal.jsx'
 import { LANGUAGES, getLanguage } from '../i18n/languages.js'
+import { withClick } from '../game/sounds.js'
 import { useGame, useTexts } from '../game/useGame.js'
 import closeButton from '../assets/images/close-button.png'
 import dropdownArrow from '../assets/images/dropdown-arrow.svg'
@@ -36,7 +37,7 @@ export default function LanguageModal({ onClose }) {
         aria-haspopup="listbox"
         aria-expanded={listOpen}
         aria-controls={listId}
-        onClick={() => setListOpen((open) => !open)}
+        onClick={withClick(() => setListOpen((open) => !open))}
       >
         <img className="language-modal__flag" src={current.flag} alt="" />
         <span className="language-modal__label">{current.label}</span>
@@ -55,7 +56,7 @@ export default function LanguageModal({ onClose }) {
               <button
                 type="button"
                 className="language-modal__option"
-                onClick={() => chooseLanguage(language.code)}
+                onClick={withClick(() => chooseLanguage(language.code))}
               >
                 <img className="language-modal__flag" src={language.flag} alt="" />
                 <span className="language-modal__label">{language.label}</span>

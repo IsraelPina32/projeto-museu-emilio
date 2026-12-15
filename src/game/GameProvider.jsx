@@ -10,6 +10,7 @@ export default function GameProvider({ children }) {
     () => ({
       goTo: (screen) => dispatch({ type: 'goTo', screen }),
       setLanguage: (language) => dispatch({ type: 'setLanguage', language }),
+      toggleMusic: () => dispatch({ type: 'toggleMusic' }),
       openCreature: (creatureId) => dispatch({ type: 'openCreature', creatureId }),
       clearJustRevealed: () => dispatch({ type: 'clearJustRevealed' }),
       reset: () => dispatch({ type: 'reset' }),

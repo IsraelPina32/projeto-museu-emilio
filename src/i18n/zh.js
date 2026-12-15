@@ -18,6 +18,8 @@ const zh = {
   start: {
     startButton: '开始',
     settingsButton: '设置',
+    musicOffButton: '关闭音乐',
+    musicOnButton: '打开音乐',
   },
   languageModal: {
     title: '语言',

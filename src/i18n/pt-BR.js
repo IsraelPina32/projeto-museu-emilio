@@ -19,6 +19,8 @@ const ptBR = {
   start: {
     startButton: 'INICIAR',
     settingsButton: 'Configurações',
+    musicOffButton: 'Desligar música',
+    musicOnButton: 'Ligar música',
   },
   languageModal: {
     title: 'Idioma',

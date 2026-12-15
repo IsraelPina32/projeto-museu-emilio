@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import BrandLogo from '../components/BrandLogo.jsx'
 import ImageButton from '../components/ImageButton.jsx'
+import MusicButton from '../components/MusicButton.jsx'
 import Stage from '../components/Stage.jsx'
 import WoodButton from '../components/WoodButton.jsx'
 import { SCREENS } from '../game/gameState.js'
@@ -15,7 +16,7 @@ import './StartScreen.css'
 
 // Figma: "Tela Inicial - main screen".
 export default function StartScreen() {
-  const { goTo } = useGame()
+  const { state, goTo, toggleMusic } = useGame()
   const texts = useTexts()
   const [languageModalOpen, setLanguageModalOpen] = useState(false)
 
@@ -48,6 +49,14 @@ export default function StartScreen() {
         image={gearButton}
         label={texts.start.settingsButton}
         onPress={() => setLanguageModalOpen(true)}
+      />
+
+      {/* Opposite corner from the gear: turns only the soundtrack on/off. */}
+      <MusicButton
+        className="start-screen__music"
+        on={state.musicOn}
+        label={state.musicOn ? texts.start.musicOffButton : texts.start.musicOnButton}
+        onPress={toggleMusic}
       />
     </Stage>
   )

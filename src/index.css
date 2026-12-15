@@ -33,6 +33,47 @@ body,
   overflow: hidden;
 }
 
+#root {
+  position: relative;
+}
+
+/* One layer per screen, so a leaving screen can sit under the new one. */
+.screen-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Each new screen fades in. */
+.screen-layer--entering {
+  animation: screen-fade-in 400ms ease-out both;
+}
+
+/* The loading screen dissolves away on top of the start screen (App.jsx). */
+.screen-layer--leaving {
+  z-index: 1;
+  animation: screen-fade-out 800ms ease-in-out both;
+  pointer-events: none;
+}
+
+@keyframes screen-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-layer--entering,
+  .screen-layer--leaving {
+    animation: none;
+  }
+}
+
 body {
   /* Kiosk: no text selection, no pull-to-refresh, no long-press menu. */
   user-select: none;

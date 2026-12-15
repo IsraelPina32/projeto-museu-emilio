@@ -50,3 +50,11 @@
   width: 80px;
   height: 80px;
 }
+
+/* Mirror of the gear (1154,40) on the left side. */
+.start-screen__music {
+  left: 46px;
+  top: 40px;
+  width: 80px;
+  height: 80px;
+}

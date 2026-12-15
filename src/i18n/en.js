@@ -17,6 +17,8 @@ const en = {
   start: {
     startButton: 'START',
     settingsButton: 'Settings',
+    musicOffButton: 'Turn music off',
+    musicOnButton: 'Turn music on',
   },
   languageModal: {
     title: 'Language',

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import Modal from '../components/Modal.jsx'
-import { playSound } from '../game/sounds.js'
+import { playSound, withClick } from '../game/sounds.js'
 import { useTexts } from '../game/useGame.js'
 import congratulationsBoard from '../assets/images/congratulations-board.png'
 import goldButton from '../assets/images/gold-button.png'
@@ -46,7 +46,7 @@ export default function CongratulationsModal({ onCollect }) {
             <span key={line}>{line}</span>
           ))}
         </p>
-        <button type="button" className="congratulations-modal__collect" onClick={onCollect}>
+        <button type="button" className="congratulations-modal__collect" onClick={withClick(onCollect)}>
           <img src={goldButton} alt="" />
           <span>{texts.congratulations.collectButton}</span>
         </button>

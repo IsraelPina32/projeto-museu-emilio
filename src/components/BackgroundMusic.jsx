@@ -49,12 +49,21 @@ export default function BackgroundMusic({ screen, on }) {
       })
       return
     }
-    if (player.getAttribute('src') !== track) {
-      player.src = track
-      player.volume = 0
+    // Starts `track` from silence and fades it in.
+    const startTrack = () => {
+      if (player.getAttribute('src') !== track) {
+        player.src = track
+        player.volume = 0
+      }
+      player.play().catch(() => {})
+      fadeTo(MUSIC_VOLUME, MUSIC_FADE_IN_MS)
     }
-    player.play().catch(() => {})
-    fadeTo(MUSIC_VOLUME, MUSIC_FADE_IN_MS)
+
+    // Changing tracks: the old one fades out before the new one fades in.
+    // Screens sharing a track keep playing it without restarting.
+    const changing = player.getAttribute('src') && player.getAttribute('src') !== track
+    if (changing && !player.paused) fadeTo(0, MUSIC_FADE_OUT_MS, startTrack)
+    else startTrack()
   }, [track, on])
 
   // Unblocks the music on a touch if the browser refused to start it.

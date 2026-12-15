@@ -1,0 +1,34 @@
+// Sound effects (files in public/audio/). Unlike the background music, the
+// music button does not mute them. All sounds must be free to use (CC0).
+export const SOUNDS = {
+  // "lock_open_01" from "100 CC0 metal and wood SFX" by rubberduck, CC0
+  // (https://opengameart.org/content/100-cc0-metal-and-wood-sfx), trimmed to
+  // 0.62 s; the full pack is kept outside git.
+  locked: '/audio/sfx-locked.ogg',
+}
+
+// Effects volume (0 to 1): heard over the music (MUSIC_VOLUME) without startling.
+export const SOUND_VOLUME = 0.6
+
+// One loaded copy per sound, so the first tap plays without delay.
+const loaded = {}
+
+function getSound(name) {
+  if (!loaded[name]) {
+    loaded[name] = new Audio(SOUNDS[name])
+    loaded[name].preload = 'auto'
+  }
+  return loaded[name]
+}
+
+/** Loads every effect ahead of time (called once when the app starts). */
+export function preloadSounds() {
+  Object.keys(SOUNDS).forEach(getSound)
+}
+
+/** Plays an effect. Quick repeated taps overlap instead of cutting each other. */
+export function playSound(name) {
+  const sound = getSound(name).cloneNode()
+  sound.volume = SOUND_VOLUME
+  sound.play().catch(() => {})
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import creatureCard from '../assets/images/creature-card.png'
 import padlock from '../assets/images/padlock.png'
+import { playSound } from '../game/sounds.js'
 import './CreatureCard.css'
 
 /**
@@ -8,7 +9,7 @@ import './CreatureCard.css'
  * `status`: 'seen' | 'available' | 'locked'. Locked and available cards show
  * the dark silhouette; seen cards show the creature's colored art.
  * `justRevealed` plays the silhouette → creature transition once.
- * Tapping a locked card only shakes it.
+ * Tapping a locked card only shakes it, with a padlock sound.
  */
 export default function CreatureCard({
   silhouette,
@@ -26,8 +27,10 @@ export default function CreatureCard({
   const seen = status === 'seen' && Boolean(revealed)
 
   const handlePress = () => {
-    if (locked) setShaking(true)
-    else onPress()
+    if (locked) {
+      setShaking(true)
+      playSound('locked')
+    } else onPress()
   }
 
   const handleAnimationEnd = (event) => {

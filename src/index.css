@@ -1,5 +1,8 @@
 :root {
-  --font-display: 'Belanosima', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  /* Belanosima has no Chinese letters: those come from the system's Chinese
+     font (installed with the OS, so it works offline). */
+  --font-display: 'Belanosima', 'Arial Rounded MT Bold', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif;
   --color-jungle-dark: #0c1d16;
   --color-fossil: #8a3b25;
   --color-text-light: #ffffff;

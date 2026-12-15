@@ -15,6 +15,8 @@ const ptBR = {
   },
   loading: {
     label: 'Carregando',
+    playButton: 'JOGAR',
+    tapToStart: 'Toque para começar',
   },
   start: {
     startButton: 'INICIAR',

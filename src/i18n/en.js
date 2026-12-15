@@ -13,6 +13,8 @@ const en = {
   },
   loading: {
     label: 'Loading',
+    playButton: 'PLAY',
+    tapToStart: 'Tap to start',
   },
   start: {
     startButton: 'START',

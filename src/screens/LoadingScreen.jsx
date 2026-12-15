@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import BrandLogo from '../components/BrandLogo.jsx'
+import ImageButton from '../components/ImageButton.jsx'
 import LoadingBar from '../components/LoadingBar.jsx'
 import Stage from '../components/Stage.jsx'
+import WoodButton from '../components/WoodButton.jsx'
+import { canAutoplay } from '../game/canAutoplay.js'
 import { SCREENS } from '../game/gameState.js'
 import { PRELOAD_IMAGES, PRELOAD_MODELS } from '../game/preloadList.js'
 import { useAssetPreloader } from '../game/useAssetPreloader.js'
 import { useGame, useTexts } from '../game/useGame.js'
+import LanguageModal from './LanguageModal.jsx'
+import gearButton from '../assets/images/gear-button.png'
 import fossilBackground from '../assets/images/fossil-background.png'
 import logoGovFederalWhite from '../assets/images/logo-gov-federal-white.png'
 import logoMuseuGoeldi from '../assets/images/logo-museu-goeldi.png'
@@ -22,13 +27,45 @@ export default function LoadingScreen() {
   const { progress, done } = useAssetPreloader(PRELOAD_IMAGES, PRELOAD_MODELS)
   const [shownPercent, setShownPercent] = useState(0)
   const realProgress = useRef(0)
+  // Browsers block sound until the first touch (always on the website), so
+  // then the screen waits for a tap and the loading music can play. Where
+  // sound is allowed (the totem) the bar starts at once.
+  // 'checking' → 'waiting' (tap to start) or 'started'.
+  const [gate, setGate] = useState('checking')
+  const started = gate === 'started'
+  // While waiting, the gear (same place as on the start screen) lets the
+  // child pick a language before playing.
+  const [languageModalOpen, setLanguageModalOpen] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    canAutoplay().then((allowed) => {
+      if (!cancelled) setGate((current) => (current === 'checking' ? (allowed ? 'started' : 'waiting') : current))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // While waiting, a tap anywhere starts (the touch also unlocks the music),
+  // except on the gear and inside the language modal.
+  useEffect(() => {
+    if (gate !== 'waiting') return
+    const start = (event) => {
+      if (event.target.closest?.('.modal-backdrop, .loading-screen__settings')) return
+      setGate('started')
+    }
+    window.addEventListener('click', start)
+    return () => window.removeEventListener('click', start)
+  }, [gate])
 
   useEffect(() => {
     realProgress.current = progress
   }, [progress])
 
-  // Shown value = real progress, capped by elapsed time.
+  // Shown value = real progress, capped by time since the start.
   useEffect(() => {
+    if (!started) return
     const start = performance.now()
     let frame
     const tick = (now) => {
@@ -39,7 +76,7 @@ export default function LoadingScreen() {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [started])
 
   const finished = done && shownPercent >= 100
 
@@ -50,7 +87,10 @@ export default function LoadingScreen() {
   }, [finished, goTo])
 
   return (
-    <Stage className="loading-screen">
+    <Stage
+      className="loading-screen"
+      overlay={languageModalOpen && <LanguageModal onClose={() => setLanguageModalOpen(false)} />}
+    >
       <img className="loading-screen__background" src={fossilBackground} alt="" />
 
       <div className="loading-screen__logos">
@@ -59,10 +99,29 @@ export default function LoadingScreen() {
       </div>
 
       <BrandLogo className="loading-screen__brand" />
-      <LoadingBar className="loading-screen__bar" percent={shownPercent} label={texts.loading.label} />
-      <p className="loading-screen__percent" aria-hidden="true">
-        {shownPercent}%
-      </p>
+      {gate === 'waiting' ? (
+        <>
+          <WoodButton
+            className="loading-screen__play"
+            label={texts.loading.playButton}
+            onPress={() => setGate('started')}
+          />
+          <p className="loading-screen__hint">{texts.loading.tapToStart}</p>
+          <ImageButton
+            className="loading-screen__settings"
+            image={gearButton}
+            label={texts.start.settingsButton}
+            onPress={() => setLanguageModalOpen(true)}
+          />
+        </>
+      ) : (
+        <>
+          <LoadingBar className="loading-screen__bar" percent={shownPercent} label={texts.loading.label} />
+          <p className="loading-screen__percent" aria-hidden="true">
+            {shownPercent}%
+          </p>
+        </>
+      )}
     </Stage>
   )
 }

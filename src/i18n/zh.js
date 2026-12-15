@@ -14,6 +14,8 @@ const zh = {
   },
   loading: {
     label: '加载中',
+    playButton: '出发！',
+    tapToStart: '点击开始',
   },
   start: {
     startButton: '开始',

@@ -13,6 +13,11 @@ export const SOUNDS = {
   // (https://opengameart.org/content/pop-sounds-0), made louder; every
   // button tap except the curiosity points and locked creature cards.
   click: '/audio/sfx-click.ogg',
+  // "Ping Ping.wav" by LilMati, CC0
+  // (https://freesound.org/people/LilMati/sounds/445058/), from the site's
+  // public HQ preview (the WAV needs a login), cut to 2.2 s; plays instead of
+  // the pop when VOLTAR is tapped before 2 curiosity points were opened.
+  alert: '/audio/sfx-alert.ogg',
 }
 
 // Effects volume (0 to 1): heard over the music (MUSIC_VOLUME) without startling.
@@ -41,10 +46,13 @@ export function playSound(name) {
   sound.play().catch(() => {})
 }
 
-/** Wraps a button's action so the tap also plays the "pop" (see `click`). */
-export function withClick(action) {
+/**
+ * Wraps a button's action so the tap also plays a sound: the "pop" (`click`)
+ * unless another sound name is given.
+ */
+export function withClick(action, sound = 'click') {
   return (...args) => {
-    playSound('click')
+    playSound(sound)
     action?.(...args)
   }
 }

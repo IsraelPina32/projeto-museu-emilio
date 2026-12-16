@@ -147,6 +147,8 @@ export default function CreatureScreen() {
         className={`creature-screen__back ${showBackNotice ? 'creature-screen__back--locked' : ''}`}
         label={texts.creature.backButton}
         onPress={handleBack}
+        // Locked (points still to open): an alert instead of the pop.
+        sound={pointsMissing > 0 ? 'alert' : 'click'}
       />
 
       {/* Opposite corner from BACK, so it does not cover the button. */}
